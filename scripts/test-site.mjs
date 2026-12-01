@@ -193,6 +193,10 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const homeText = visibleText(home);
   const homeH1s = [...home.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => visibleText(m[0]));
   ok(homeH1s.length === 1 && homeH1s[0].includes('Michigan Sustainable Investments'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
+  // Search Console ownership tag: in the home page's head, and on no other page.
+  const gsv = (/googleSiteVerification:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
+  ok(!gsv || home.includes(`<meta name="google-site-verification" content="${gsv}">`), name, 'home needs the Search Console ownership tag from club.ts');
+  ok([...htmlOf.values()].filter((h) => h.includes('google-site-verification')).length === (gsv ? 1 : 0), name, 'the Search Console ownership tag belongs on the home page only');
   // Under the name: the school, then the University, on two lines.
   ok(home.includes('<p class="landing-sub">at the Ross School of Business<br>University of Michigan</p>'), name, 'home needs the two lines under the name: at the Ross School of Business, then University of Michigan');
   const landingNav = /<nav class="landing-nav"[\s\S]*?<\/nav>/.exec(home);

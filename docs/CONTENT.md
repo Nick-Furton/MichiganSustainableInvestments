@@ -139,6 +139,7 @@ The Contact page exists only when the contact form is switched on. The site chec
 
 ## Search and AI facts (not visible on the pages)
 
+- Home page only: a `google-site-verification` tag in the `<head>` (value `googleSiteVerification` in `src/data/club.ts`). It proves ownership of the site to Google Search Console. Do not remove it.
 - Every page: `og:locale` `en_US`; BreadcrumbList structured data on inner pages (no visible breadcrumbs).
 - Home page Organization data: name; `alternateName` as a list (`MSI` and the former name); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
 - Leadership: Person data with an `image` when a headshot is published.

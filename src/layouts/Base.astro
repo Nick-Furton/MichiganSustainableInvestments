@@ -63,6 +63,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
+    {path === '' && club.googleSiteVerification && <meta name="google-site-verification" content={club.googleSiteVerification} />}
     <meta name="theme-color" content="#0b1f3a" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />

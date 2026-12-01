@@ -8,6 +8,10 @@ export const club = {
   // confirmed). false = every page asks search engines not to list the site (the soft-launch state).
   // The members area is hidden from search either way.
   searchVisible: true,
+  // Google Search Console ownership tag (the "content" value of the meta tag Google hands out). It is
+  // printed in the home page's <head>. Keep it: removing it un-verifies the site in Search Console.
+  // Empty leaves the tag out.
+  googleSiteVerification: 'cKAKazvFgFBnHhqwWzVIpT7Jps6wVIvJEFaE3PDAk44',
   // Full club name, as written in titles and the footer.
   name: 'Michigan Sustainable Investments',
   // Short form. Used only after the full name has appeared on a page.

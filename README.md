@@ -40,6 +40,8 @@ Going live: see `docs/SETUP.md`. Before launch: `docs/PRELAUNCH.md`.
 
 The site started hidden from search engines so the board could check it on a real address first. It was made findable on 2026-11-30: `searchVisible` is `true` in `src/data/club.ts`. Set it back to `false` to hide the site from search again. The members area is hidden from search either way.
 
+The site is registered in Google Search Console (property `https://michigansustainableinvestments.com/`, added 2026-11-30 under the site maintainer's U-M Google account). Ownership is proved by the `google-site-verification` tag in the home page's `<head>`; its value is `googleSiteVerification` in `src/data/club.ts`. Do not remove it. A later board can be added as an owner in Search Console under Settings > Users and permissions, or can verify with a tag of its own.
+
 ## Typefaces
 
 Headings use Source Serif 4 and all other text uses Inter. Both come from npm packages (`@fontsource-variable/source-serif-4`, `@fontsource-variable/inter`) and are served from the site itself. `node scripts/make-assets.mjs` redraws the share image (`public/og.png`) with the same typefaces.
