@@ -1,7 +1,7 @@
 # Before launch
 
 ## Lines the board must confirm
-These sentences are used on the site but were drafted from the club's public description. Check each one, then edit it in the file shown. Facts that live in `src/data/club.ts` are changed there.
+Confirmed on 2026-11-30, the day the site was made findable in search. These sentences were drafted from the club's public description. To change one, edit it in the file shown. Facts that live in `src/data/club.ts` are changed there.
 
 | # | Sentence | File |
 |---|----------|------|
@@ -22,4 +22,4 @@ The Who We Are page description fits the 165-character limit the site tests enfo
 - [ ] Application dates: set `application` in `src/data/club.ts` (state, opens, closes, applyUrl).
 - [ ] Replace the placeholder home photo (see README). It is a stock photo of people who are not MSI members.
 - [ ] Test Google sign-in with a real student account (see the warning at the top of `docs/SETUP.md`).
-- [ ] Make the site findable: the site is in SOFT LAUNCH (every page asks search engines not to list it). When the wording above is confirmed, set `searchVisible: true` in `src/data/club.ts`.
+- [x] Make the site findable: done 2026-11-30. `searchVisible` is `true` in `src/data/club.ts`, so the public pages no longer ask search engines to stay away. Set it back to `false` to hide the site from search again.

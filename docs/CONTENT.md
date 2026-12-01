@@ -1,7 +1,7 @@
 # MSI website — content spec
 
-Wording below is final unless a line ends with `[CONFIRM]`. `[CONFIRM]` lines are drafted from the club's
-public description and must be checked by the board before launch (they are collected in `docs/PRELAUNCH.md`).
+Wording below is final. The lines that were drafted from the club's public description were confirmed on
+2026-11-30, before the site was made findable in search (they are listed in `docs/PRELAUNCH.md`).
 Facts live in ONE file (`src/data/club.ts`) so the board can change them without touching page code.
 
 ## Voice rules (apply to every string on the site)
@@ -64,8 +64,8 @@ Absorbs the old Program page.
 - H2 `What we do` — `MSI teaches undergraduates how capital is allocated when return and impact both count. Members study public equities, green bonds, venture capital, microfinance and clean-energy finance. They hear directly from people who invest for a living.`
 - H2 `The program`, then four H3 blocks:
   - `Investing education` — `Modules cover how investors evaluate a deal for financial return and for impact.` (One sentence. The list of instruments is stated once, under `What we do`.)
-  - `Hands-on projects` — `Members apply the material in team projects and present their work to the club.` [CONFIRM]
-  - `Professional development` — `Sessions cover finance recruiting: building a résumé, networking and interviewing.` [CONFIRM]
+  - `Hands-on projects` — `Members apply the material in team projects and present their work to the club.`
+  - `Professional development` — `Sessions cover finance recruiting: building a résumé, networking and interviewing.`
   - `Speakers and the Symposium` — `MSI has hosted five symposiums since 2019, hosting investors and operators. Speakers have come from Goldman Sachs, Pfizer, Orrick, Impact Engine and Total Impact Capital.` The count, the first year and the firms come from `src/data/club.ts`. The speaker firms appear here and nowhere else on the page. Naming a firm is not an endorsement claim.
 - No photo, no `Who has spoken at MSI` section and no `Sustainable finance is a way into banking` block.
 
@@ -80,7 +80,7 @@ Absorbs the old Program page.
 - Logo wall: three groups, each with an H2 (a thin rule under it), in this order: `Investment banks` · `Private equity and credit` · `Asset management`. Each firm is one logo in a column list, 24 in all, with no border or box. The logo's alt text is the firm's name. No member names appear in the wall.
 - **Where to edit the list:** `src/data/firms.ts` lists the groups, the firms and each firm's logo file. Logo files are in `public/firms/`; `public/firms/SOURCES.txt` records where each one came from. To add a firm, add its logo file, then add a line to `src/data/firms.ts`. A firm with no logo file is shown as its name in type. Add or remove a firm only on the board's say-so. The page reads each logo's size when the site is built.
 - H2 `Offers by year` (only when members have reported offers that the board approved): H3 year headings, newest first. Each row, plain text: firm · group or team · `Internship` or `Full-time` · member name (only if that member consented to show it) · class year. Footnote: `Updated {Month YYYY}.` When there are no offers, this section is not on the page.
-- H2 `Careers members prepare for` — one paragraph, no list, no `#careers` anchor: `Banks, asset managers and funds now staff teams built around the energy transition: renewables and power groups in investment banking, green bond desks, ESG research, and impact and climate funds. MSI members study the instruments those teams use.` [CONFIRM]
+- H2 `Careers members prepare for` — one paragraph, no list, no `#careers` anchor: `Banks, asset managers and funds now staff teams built around the energy transition: renewables and power groups in investment banking, green bond desks, ESG research, and impact and climate funds. MSI members study the instruments those teams use.`
 
 ## Leadership (`/leadership/`)
 
@@ -101,7 +101,7 @@ Absorbs the old Program page.
   - open: `Applications are open until {closes}.` + button `Apply now` → application link
   - scheduled: `Applications open {opens}.`
   - default (closed): `Applications are closed. Dates for the next cycle have not been announced.`
-- H2 `Dues` (only when `dues` is set in `club.ts`): `{dues}.` For example `$25 per semester.` [CONFIRM]
+- H2 `Dues` (only when `dues` is set in `club.ts`): `{dues}.` For example `$25 per semester.`
 - There is no questions list. The facts it held live in one place each (see Global).
 
 ## Contact (`/contact/`)

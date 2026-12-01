@@ -4,9 +4,10 @@
 export type ApplicationState = 'unannounced' | 'scheduled' | 'open';
 
 export const club = {
-  // SOFT-LAUNCH SWITCH. false = every page asks search engines not to list the site yet (use while the
-  // board is still confirming the wording). Change to true to make the site findable in search.
-  searchVisible: false,
+  // SEARCH SWITCH. true = search engines may list the site (switched on 2026-11-30, once the wording was
+  // confirmed). false = every page asks search engines not to list the site (the soft-launch state).
+  // The members area is hidden from search either way.
+  searchVisible: true,
   // Full club name, as written in titles and the footer.
   name: 'Michigan Sustainable Investments',
   // Short form. Used only after the full name has appeared on a page.

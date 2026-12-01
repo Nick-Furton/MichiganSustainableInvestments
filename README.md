@@ -36,9 +36,9 @@ Settings that change between environments are listed in `.env.example`.
 
 Going live: see `docs/SETUP.md`. Before launch: `docs/PRELAUNCH.md`.
 
-## Soft launch
+## Search visibility
 
-The site starts hidden from search engines so the board can check it on a real address first. To make it findable, set `searchVisible: true` in `src/data/club.ts`.
+The site started hidden from search engines so the board could check it on a real address first. It was made findable on 2026-11-30: `searchVisible` is `true` in `src/data/club.ts`. Set it back to `false` to hide the site from search again. The members area is hidden from search either way.
 
 ## Typefaces
 
