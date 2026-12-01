@@ -193,6 +193,8 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const homeText = visibleText(home);
   const homeH1s = [...home.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => visibleText(m[0]));
   ok(homeH1s.length === 1 && homeH1s[0].includes('Michigan Sustainable Investments'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
+  // Under the name: the school, then the University, on two lines.
+  ok(home.includes('<p class="landing-sub">at the Ross School of Business<br>University of Michigan</p>'), name, 'home needs the two lines under the name: at the Ross School of Business, then University of Michigan');
   const landingNav = /<nav class="landing-nav"[\s\S]*?<\/nav>/.exec(home);
   ok(!!landingNav, name, 'home landing navigation missing');
   const landingLinks = landingNav ? [...landingNav[0].matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: decode(m[1]), label: visibleText(m[2]) })) : [];

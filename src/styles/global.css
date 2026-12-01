@@ -155,10 +155,11 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .landing-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
 /* The right half is a column: the name and links sit in the middle of the space above the small print. */
 .landing-panel { display: flex; flex-direction: column; min-width: 0; padding-inline: var(--pad); max-width: calc(620px + 2 * var(--pad)); }
-.landing-brand { margin-top: auto; padding-top: clamp(16px, 3.5vh, 40px); color: var(--navy); }
+.landing-brand { margin-top: auto; padding-top: clamp(12px, 3.5vh - 10px, 40px); color: var(--navy); }
 .landing-mark { display: block; width: clamp(44px, 7.4vh, 68px); height: auto; margin-bottom: clamp(14px, 3vh, 30px); }
 .landing-brand h1 { font-size: clamp(30px, min(3.3vw, 6.6vh), 56px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 600; }
-.landing-sub { margin: clamp(10px, 1.8vh, 18px) 0 0; font-size: clamp(12px, 1.9vh, 14px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+/* The line under the name is two short lines: the school, then the University. */
+.landing-sub { margin: clamp(10px, 1.8vh, 18px) 0 0; font-size: clamp(12px, 1.9vh, 14px); line-height: 1.4; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
 .landing-body { padding-top: clamp(12px, 2.4vh, 24px); }
 .landing-lead { margin: 0 0 clamp(14px, 2.8vh, 28px); font-size: clamp(16px, 2.3vh, 18px); line-height: 1.55; max-width: 34em; }
 .landing-nav ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -179,7 +180,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
   .landing-photo, .landing-brand { grid-column: 1; grid-row: 1; }
   .landing-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 31, 58, .12) 0%, rgba(11, 31, 58, .5) 40%, rgba(11, 31, 58, .95) 100%); }
   .landing-brand, .landing-body, .landing-legal { padding-inline: var(--pad); max-width: calc(620px + 2 * var(--pad)); }
-  .landing-brand { position: relative; z-index: 1; align-self: end; margin-top: 0; padding-block: 30px 18px; color: #fff; }
+  .landing-brand { position: relative; z-index: 1; align-self: end; margin-top: 0; padding-block: 16px 18px; color: #fff; }
   .landing-brand h1 { color: #fff; font-size: clamp(29px, 8.2vw, 46px); }
   .landing-mark { width: 40px; margin-bottom: 12px; }
   .landing-sub { color: var(--maize); font-size: 12px; margin-top: 10px; }

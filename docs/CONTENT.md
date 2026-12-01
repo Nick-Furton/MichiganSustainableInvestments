@@ -40,12 +40,12 @@ The home page is a one-screen landing page. It has no site header and no site fo
 - Title: `Michigan Sustainable Investments | University of Michigan`
 - Description: `Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. Founded in 2019. Membership by application.`
 - Photo: placeholder `presenting-hero.jpg` (`src/assets/placeholder/presenting-hero.jpg`), on the left on a wide screen. On a narrow screen it becomes a band across the top with the name on it. Alt text is the placeholder alt text under Global.
-- H1: `Michigan Sustainable Investments`, plain text (no underline or highlight), with the club mark and the line `at the University of Michigan`.
+- H1: `Michigan Sustainable Investments`, plain text (no underline or highlight), with the club mark and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
 - Lead: `Welcome to MSI, Michigan's sustainable investing club. Members prepare for careers in investment banking, private equity and asset management.`
 - Buttons, only for visitors: `Apply` (→ /recruitment/) while applications are open or scheduled; `Contact us` (→ /contact/) when the contact form is switched on. `Contact us` is dark when it is the only button and outline when `Apply` is also shown. With neither, there is no button row at all.
 - Section links, in this order: `Who We Are` · `Placements` · `Leadership` · `Recruitment`.
 - Small print: `MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` Then always `Member sign-in` (a link to /members/), the only link in the small print.
-- No member counts, no members' school names (Ross is named once, in the small print), no section blocks. Everything else lives on the section pages.
+- No member counts, no members' school names (Ross is named twice, in the line under the club name and in the small print), no section blocks. Everything else lives on the section pages.
 
 **The fit-on-one-screen rule.** The page must not scroll, up or sideways, at these window sizes (width x height). The test suite checks every one in a real browser, on the normal build and on a build with the contact form on:
 
