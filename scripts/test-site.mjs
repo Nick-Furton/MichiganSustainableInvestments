@@ -20,10 +20,12 @@ const fail = (where, msg) => { failures++; console.error(`  FAIL [${where}] ${ms
 const ok = (cond, where, msg) => { checks++; if (!cond) fail(where, msg); };
 
 const BANNED = ['empower', 'unlock', 'elevate', 'journey', 'vibrant', 'passionate', 'delve', 'foster', 'comprehensive', 'cutting-edge', 'world-class'];
-const DISCLAIMER = 'Michigan Sustainable Investments is a student organization at the University of Michigan and is not an official unit of the University. Nothing on this site is investment advice.';
+const DISCLAIMER = 'Michigan Sustainable Investments is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
+// The home page's small print says the same with the short name (the full name is the h1 above it).
+const HOME_NOTICE = 'MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
 const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024.';
 // Wording that was removed on purpose. It must not come back on any page.
-const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board'];
+const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit'];
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
@@ -69,7 +71,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   console.log(`\n== ${name} ==`);
   const files = walk(dir);
   const pages = files.filter((f) => f.endsWith('.html'));
-  ok(pages.length >= 10, name, `expected at least 10 HTML pages, found ${pages.length}`);
+  ok(pages.length >= 9, name, `expected at least 9 HTML pages, found ${pages.length}`);
   const titles = new Map(), descs = new Map();
   const ids = new Map();
   const htmlOf = new Map(pages.map((p) => [p, readFileSync(p, 'utf8')]));
@@ -137,7 +139,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     for (const r of refs) { const res = resolves(r, rel); ok(res === true, w, `broken reference ${r}: ${res}`); }
     // text rules
     const text = visibleText(html);
-    if (isHome) ok(text.includes('not an official unit') && text.includes('investment advice'), w, 'home small print missing');
+    if (isHome) ok(text.includes(HOME_NOTICE), w, 'home small print missing');
     else {
       ok(text.includes(DISCLAIMER), w, 'footer disclaimer missing');
       ok(text.includes(HISTORY), w, 'footer history line missing');
@@ -177,10 +179,12 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(cta.join('|') === wantCta.join('|'), `${name}:nav`, `${pathOfFile(p)} header button is "${cta.join(', ')}", expected "${wantCta.join(', ')}"`);
   }
   ok(!existsSync(join(dir, 'about')) && !existsSync(join(dir, 'team')), name, 'About and Team pages must not exist');
-  for (const gone of ['sustainable-investing', 'program', 'employers', 'board', 'join']) ok(!existsSync(join(dir, gone)), name, `/${gone}/ must not exist`);
+  for (const gone of ['sustainable-investing', 'program', 'employers', 'board', 'join', 'privacy']) ok(!existsSync(join(dir, gone)), name, `/${gone}/ must not exist`);
   for (const here of ['who-we-are', 'placements', 'leadership', 'recruitment']) ok(existsSync(join(dir, here, 'index.html')), name, `/${here}/ must exist`);
-  const gonePaths = /href="[^"]*\/(sustainable-investing|program|employers|board|join)\/[^"]*"/;
+  const gonePaths = /href="[^"]*\/(sustainable-investing|program|employers|board|join|privacy)\/[^"]*"/;
   ok(![...htmlOf.values()].some((h) => gonePaths.test(h)), name, 'a page still links to a deleted section');
+  // The Privacy page is gone: no page, no link, no heading.
+  ok(![...htmlOf.values()].some((h) => h.includes('>Privacy<')), name, 'a page still shows a Privacy link or heading');
   // The résumé guide is gone: no page, no link.
   ok(!existsSync(join(dir, 'members', 'resume-guide')), name, 'the resume guide page must not exist');
   ok(![...htmlOf.values()].some((h) => /resume-guide|Résumé and LinkedIn guide/.test(h)), name, 'a page still mentions the resume guide');
@@ -194,12 +198,11 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const landingLinks = landingNav ? [...landingNav[0].matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: decode(m[1]), label: visibleText(m[2]) })) : [];
   ok(landingLinks.map((l) => l.label).join('|') === SECTIONS.join('|'), name, `landing nav must list ${SECTIONS.join(', ')} in order (got ${landingLinks.map((l) => l.label).join(', ')})`);
   ok(landingLinks.every((l, i) => l.href === base + SECTION_PATHS[i]), name, 'landing nav links point at the wrong pages');
-  ok(homeText.includes('not an official unit') && homeText.includes('investment advice'), name, 'home small print needs the not-official and not-advice lines');
-  ok(new RegExp(`<p class="landing-legal">[\\s\\S]*<a [^>]*href="${base}privacy/"[^>]*>Privacy</a>`).test(home), name, 'home small print needs a Privacy link');
+  ok(homeText.includes(HOME_NOTICE), name, 'home small print needs the official-Ross-club and not-advice sentences');
   ok(!/class="hl"|class="[^"]*\bhl\b/.test(home), name, 'the name on the home page must be plain text (no .hl span)');
   ok(/<title>Michigan Sustainable Investments \| University of Michigan<\/title>/.test(home), name, 'home title');
-  // Member sign-in is always a link in the small print, before Privacy. It is never a button on the home page.
-  ok(new RegExp(`<p class="landing-legal">[\\s\\S]*<a [^>]*href="${base}members/"[^>]*>Member sign-in</a> · <a [^>]*href="${base}privacy/"`).test(home), name, 'home small print needs Member sign-in before Privacy');
+  // Member sign-in is the one link in the small print, at its end. It is never a button on the home page.
+  ok(new RegExp(`<p class="landing-legal">[^<]*<a [^>]*href="${base}members/"[^>]*>Member sign-in</a></p>`).test(home), name, 'home small print must end with the Member sign-in link and hold no other link');
   ok(count(home, 'Member sign-in') === 1, name, 'Member sign-in must appear once on the home page');
   // Buttons: Apply only while a cycle is open or dated; Contact us only when the form is ready; with neither, no button row.
   const btnLabels = [...home.matchAll(/<a class="btn [^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
@@ -214,17 +217,13 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(!/Where members go|<h2>Leadership<\/h2>|What members do|Who has spoken/.test(home), name, 'home is one screen: no section blocks');
 
   // Footer on an inner page.
-  const foot = /<footer[\s\S]*?<\/footer>/.exec(htmlOf.get(join(dir, 'privacy/index.html')))[0];
+  const foot = /<footer[\s\S]*?<\/footer>/.exec(htmlOf.get(join(dir, 'who-we-are/index.html')))[0];
   const footLabels = [...foot.matchAll(/<li><a [^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m[1]);
-  const wantFoot = [...SECTIONS, ...(contact ? ['Contact'] : []), 'Member sign-in', 'Privacy'];
+  const wantFoot = [...SECTIONS, ...(contact ? ['Contact'] : []), 'Member sign-in'];
   const footText = visibleText(foot);
   ok(footText.includes(DISCLAIMER) && footText.includes(HISTORY), name, 'footer sentences');
   ok(footLabels.slice(0, wantFoot.length).join('|') === wantFoot.join('|') && footLabels.length === wantFoot.length, name, `footer links must be ${wantFoot.join(', ')} (got ${footLabels.join(', ')})`);
 
-  // Privacy: the Contact heading appears only when there is a contact address or the contact form is ready.
-  const privHtml = htmlOf.get(join(dir, 'privacy/index.html'));
-  ok(/<h2>Contact<\/h2>/.test(privHtml) === contact, name, contact ? 'privacy needs a Contact line pointing at the form' : 'privacy must have no Contact heading or placeholder without a contact address or form');
-  if (contact) ok(new RegExp(`<a href="${base}contact/">contact form</a>`).test(privHtml) && /<h2>Contact form<\/h2>/.test(privHtml), name, 'privacy needs the contact form paragraph and link');
   // Contact page: exists, is linked and is in the sitemap only when the form is ready.
   ok(existsSync(join(dir, 'contact', 'index.html')) === contact, name, contact ? '/contact/ must exist when the form is ready' : '/contact/ must not exist when the form is not ready');
   const linksToContact = [...htmlOf.values()].some((h) => new RegExp(`href="${base}contact/"`).test(h));
@@ -237,7 +236,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(/name="trap"/.test(c) && /tabindex="-1"/.test(c) && /Leave this field empty/.test(c), name, 'contact page trap field');
     ok(/class="trap" aria-hidden="true"/.test(c), name, 'the trap field wrapper must be aria-hidden');
     ok(/<option value="" selected>/.test(c) && ['recruiting', 'speaking', 'joining', 'other'].every((v) => c.includes(`<option value="${v}">`)), name, 'contact topics');
-    ok(/Your message goes to the MSI board\. See <a [^>]*href="[^"]*privacy\/"/.test(c), name, 'contact page privacy line');
+    ok(c.includes('>Your message goes to the MSI board.</p>'), name, 'contact page note under the Send button');
   }
   const wwaHtml = htmlOf.get(join(dir, 'who-we-are/index.html'));
   const wwa = visibleText(wwaHtml);
@@ -278,7 +277,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(src.startsWith(base + 'firms/') && existsSync(join(dir, src.slice(base.length))), name, `logo file missing from the build: ${src}`);
   }
   ok(alts.join('|') === FIRM_NAMES.join('|'), name, 'firm names on the page must match src/data/firms.ts, in order');
-  ok(!/trademarks of their owners|firm-note/.test(plHtml), name, 'the trademark note must not be in the Placements page (the footer carries it)');
+  ok(!/trademarks of their owners|firm-note/.test(plHtml), name, 'the trademark note must not be in the Placements page');
   const hasOffers = /<h2 class="offers-title">Offers by year<\/h2>/.test(plHtml);
   ok(hasOffers === hasData, name, hasData ? 'placements needs "Offers by year" when members reported offers' : 'placements must not show "Offers by year" without offers');
   if (hasData) ok(/<h3>20\d\d<\/h3>/.test(plHtml), name, 'offers need year headings');
@@ -316,7 +315,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(sm.includes('/contact/') === contact, name, contact ? 'sitemap lacks /contact/' : 'sitemap lists /contact/ although the form is not ready');
   ok(!/\/members\/(profile|admin)?\/?<|\/members\/<|\/404/.test(sm), name, 'sitemap includes members area or 404');
   ok(hasData ? sm.includes('/leadership/') : !sm.includes('/leadership/'), name, 'sitemap leadership entry should follow data');
-  ok(sm.includes('/placements/') && sm.includes('/who-we-are/') && sm.includes('/recruitment/') && !/\/(sustainable-investing|program|employers|board|join)\//.test(sm) && !sm.includes('/about/') && !sm.includes('/team/'), name, 'sitemap: four sections in (placements even when empty), deleted pages, about and team out');
+  ok(sm.includes('/placements/') && sm.includes('/who-we-are/') && sm.includes('/recruitment/') && !/\/(sustainable-investing|program|employers|board|join|privacy)\//.test(sm) && !sm.includes('/about/') && !sm.includes('/team/'), name, 'sitemap: four sections in (placements even when empty), deleted pages, about and team out');
   if (base !== '/') ok(sm.includes(base), name, 'sitemap lacks base path');
   if (GIT_DATE) ok(/<lastmod>\d{4}-\d\d-\d\dT/.test(sm) && (sm.match(/<lastmod>/g) || []).length === (sm.match(/<url>/g) || []).length, name, 'every sitemap entry needs a lastmod');
   // Structured data on the home page.
@@ -328,6 +327,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(existsSync(join(dir, 'robots.txt')) && /Sitemap:/.test(readFileSync(join(dir, 'robots.txt'), 'utf8')), name, 'robots.txt with sitemap');
   const llms = readFileSync(join(dir, 'llms.txt'), 'utf8');
   ok(llms.includes('Michigan Sustainable Investments') && !MEMBER_COUNT.test(llms), name, 'llms.txt content');
+  ok(llms.includes('is an official student club of the Ross School of Business') && !llms.includes('not an official unit'), name, 'llms.txt must say the club is an official Ross club');
   ok(!/resume-guide/i.test(llms), name, 'llms.txt mentions the removed guide');
   ok(/renamed/i.test(llms) && llms.includes('2024'), name, 'llms.txt must state the rename year');
   ok(llms.includes('## Leadership') === hasData, name, hasData ? 'llms.txt needs a Leadership list' : 'llms.txt has a Leadership list without published board members');
@@ -375,7 +375,7 @@ async function a11y(prodDir, sampleDir) {
   await run(prod.origin, '/recruitment/', 390, 'prod /recruitment/ @390');
   prod.close();
   const sample = await serve(sampleDir);
-  for (const p of ['/', '/leadership/', '/placements/', '/who-we-are/', '/contact/', '/privacy/']) await run(sample.origin, p, 1280, `sample ${p}`);
+  for (const p of ['/', '/leadership/', '/placements/', '/who-we-are/', '/contact/']) await run(sample.origin, p, 1280, `sample ${p}`);
   await run(sample.origin, '/contact/', 390, 'sample /contact/ @390');
   await run(sample.origin, '/', 390, 'sample / @390');
   await run(sample.origin, '/members/profile/?demo=1', 1280, 'profile demo', (pg) => pg.waitForSelector('[data-state=ready]:not([hidden])'));
@@ -462,15 +462,16 @@ async function fitCheck(dir, label) {
       if (!scrollOk) ok(m.sh <= m.ih, where, `home page scrolls (${m.sh} > ${m.ih})`);
       else {
         // Scrolling is allowed; check that every piece is reachable and inside the window sideways.
-        const privacy = page.locator('.landing-legal a', { hasText: 'Privacy' });
-        await privacy.scrollIntoViewIfNeeded();
+        // Member sign-in is the last thing on the page.
+        const last = page.locator('.landing-legal a', { hasText: 'Member sign-in' });
+        await last.scrollIntoViewIfNeeded();
         const r = await page.evaluate(() => {
           const box = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
-          const priv = [...document.querySelectorAll('.landing-legal a')].find((a) => a.textContent.trim() === 'Privacy');
+          const link = [...document.querySelectorAll('.landing-legal a')].find((a) => a.textContent.trim() === 'Member sign-in');
           const parts = [...document.querySelectorAll('.landing h1, .landing-nav a, .landing-legal, .landing .btn')].map(box);
-          return { priv: box(priv), sideways: parts.every((b) => b.l >= -0.5 && b.r <= window.innerWidth + 0.5), ih: window.innerHeight };
+          return { link: box(link), sideways: parts.every((b) => b.l >= -0.5 && b.r <= window.innerWidth + 0.5), ih: window.innerHeight };
         });
-        ok(r.priv.t >= 0 && r.priv.b <= r.ih + 1, where, 'the Privacy link cannot be scrolled into view');
+        ok(r.link.t >= 0 && r.link.b <= r.ih + 1, where, 'the Member sign-in link cannot be scrolled into view');
         ok(r.sideways, where, 'something on the home page is cut off at the side');
       }
       await ctx.close();
@@ -823,7 +824,7 @@ async function smoke(dir) {
     for (const width of [1130, 1280, 1440, 1600, 1920]) {
       const hc = await browser.newContext({ viewport: { width, height: 900 } });
       const hp = await hc.newPage();
-      await hp.goto(origin + '/privacy/', { waitUntil: 'load' });
+      await hp.goto(origin + '/who-we-are/', { waitUntil: 'load' });
       const m = await hp.evaluate(() => { const h = document.querySelector('.header-inner'); const n = document.querySelector('.nav'); return { sw: h.scrollWidth, cw: h.clientWidth, h: h.getBoundingClientRect().height, nav: n.getBoundingClientRect().height }; });
       ok(m.sw <= m.cw + 1 && m.h < 130 && m.nav < 50, `smoke:header@${width}`, `header does not fit (scroll ${m.sw} > ${m.cw}, height ${m.h})`);
       await hc.close();
@@ -831,7 +832,7 @@ async function smoke(dir) {
     // Mobile nav with the keyboard
     const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
     const page = await ctx.newPage();
-    await page.goto(origin + '/privacy/', { waitUntil: 'load' });
+    await page.goto(origin + '/who-we-are/', { waitUntil: 'load' });
     const toggle = page.locator('.nav-toggle');
     ok(await toggle.isVisible(), 'smoke:nav', 'mobile toggle not visible');
     ok(!(await page.locator('#site-nav').isVisible()), 'smoke:nav', 'nav should start closed on mobile');

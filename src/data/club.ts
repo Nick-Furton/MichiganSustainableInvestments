@@ -13,7 +13,7 @@ export const club = {
   shortName: 'MSI',
   // One-line description shown in the footer-style summaries and llms.txt.
   descriptor: 'The sustainable investing club at the University of Michigan.',
-  // The university's name. Never add a logo; the club is not an official unit.
+  // The university's name. The club is an official student club of the Ross School of Business. The site uses no University logo.
   university: 'University of Michigan',
   // Where the club is. Not shown on the pages; it goes into the machine-readable facts that search engines read.
   location: { city: 'Ann Arbor', region: 'MI', country: 'US' },

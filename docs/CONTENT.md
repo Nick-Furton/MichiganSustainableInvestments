@@ -18,10 +18,11 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 - Site name: `Michigan Sustainable Investments`
 - Descriptor: `The sustainable investing club at the University of Michigan.`
 - Header (every page except the home page): the logo (links home), the four section links `Who We Are` · `Placements` · `Leadership` · `Recruitment`, a quiet text link `Member sign-in` (→ /members/), and at most one dark button. The button is `Apply` (→ /recruitment/) while applications are open or scheduled (`applyOffered()` in `src/data/club.ts`); otherwise `Contact` (→ /contact/) when the contact form is switched on; otherwise there is no button. No breadcrumb trail is shown on any page (the BreadcrumbList structured data stays in the page source).
-- Footer notice (every page except the home page): `Michigan Sustainable Investments is a student organization at the University of Michigan and is not an official unit of the University. Nothing on this site is investment advice.` This one sentence carries the trademark wording for the whole site.
+- Footer notice (every page except the home page): `Michigan Sustainable Investments is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` This one sentence states the club's standing for the whole site. MSI is an official Ross club; never write that it is not an official unit of the University (the tests keep that wording out).
 - Footer history line: `Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024.` **The club's history lives here, and in the Organization data for search engines. Pages do not repeat it.**
-- Footer links (every page except the home page), in this order: `Who We Are`, `Placements`, `Leadership`, `Recruitment`, `Contact` (only when the contact form is switched on), `Member sign-in`, `Privacy`.
-- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the trademark wording, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at MSI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
+- Footer links (every page except the home page), in this order: `Who We Are`, `Placements`, `Leadership`, `Recruitment`, `Contact` (only when the contact form is switched on), `Member sign-in`.
+- There is no Privacy page. It was removed on purpose in November 2026, along with every link to it. The test suite checks that the page and its links stay out.
+- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the club's standing at Ross, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at MSI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
 - Placeholder photo: only the home page has one (`src/assets/placeholder/presenting-hero.jpg`). Alt text: `A presenter in a dark suit points to a slide while an audience looks on.` (No caption. Never describe the people as MSI members.)
 
 
@@ -43,14 +44,14 @@ The home page is a one-screen landing page. It has no site header and no site fo
 - Lead: `Welcome to MSI, Michigan's sustainable investing club. Members prepare for careers in investment banking, private equity and asset management.`
 - Buttons, only for visitors: `Apply` (→ /recruitment/) while applications are open or scheduled; `Contact us` (→ /contact/) when the contact form is switched on. `Contact us` is dark when it is the only button and outline when `Apply` is also shown. With neither, there is no button row at all.
 - Section links, in this order: `Who We Are` · `Placements` · `Leadership` · `Recruitment`.
-- Small print: `MSI is a student organization at the University of Michigan and is not an official unit of the University. Nothing on this site is investment advice.` Then always `Member sign-in` · `Privacy` (a link to /members/ and a link to /privacy/).
-- No member counts, no school names, no section blocks. Everything else lives on the section pages.
+- Small print: `MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` Then always `Member sign-in` (a link to /members/), the only link in the small print.
+- No member counts, no members' school names (Ross is named once, in the small print), no section blocks. Everything else lives on the section pages.
 
 **The fit-on-one-screen rule.** The page must not scroll, up or sideways, at these window sizes (width x height). The test suite checks every one in a real browser, on the normal build and on a build with the contact form on:
 
 2560x1440 · 1920x1080 · 1728x1117 · 1536x864 · 1440x900 · 1366x768 · 1366x650 · 1280x720 · 1280x600 · 1180x820 · 1024x768 · 1024x600 · 900x700 · 861x640 · 860x1000 · 820x1180 · 768x1024 · 430x746 · 414x720 · 412x780 · 393x660 · 390x664 · 375x667 · 360x640
 
-At 320x568 and 844x390 the page may scroll, but nothing may be cut off and the Privacy link must be reachable. If you change the home page text or sizes, run `npm test`: it tells you which window size broke. The styles are the `.landing` block in `src/styles/global.css`. The list of sizes is `FIT_SIZES` in `scripts/test-site.mjs`.
+At 320x568 and 844x390 the page may scroll, but nothing may be cut off and the Member sign-in link must be reachable. If you change the home page text or sizes, run `npm test`: it tells you which window size broke. The styles are the `.landing` block in `src/styles/global.css`. The list of sizes is `FIT_SIZES` in `scripts/test-site.mjs`.
 
 ## Who We Are (`/who-we-are/`)
 
@@ -65,7 +66,7 @@ Absorbs the old Program page.
   - `Investing education` — `Modules cover how investors evaluate a deal for financial return and for impact.` (One sentence. The list of instruments is stated once, under `What we do`.)
   - `Hands-on projects` — `Members apply the material in team projects and present their work to the club.` [CONFIRM]
   - `Professional development` — `Sessions cover finance recruiting: building a résumé, networking and interviewing.` [CONFIRM]
-  - `Speakers and the Symposium` — `MSI hosts investors and operators on campus. Its symposium ran five times between 2019 and 2024, with speakers from Goldman Sachs, Pfizer, Orrick, Impact Engine and Total Impact Capital.` The speaker firms appear here and nowhere else on the page. Naming a firm is not an endorsement claim; the footer carries the one trademark sentence.
+  - `Speakers and the Symposium` — `MSI has hosted five symposiums since 2019, hosting investors and operators. Speakers have come from Goldman Sachs, Pfizer, Orrick, Impact Engine and Total Impact Capital.` The count, the first year and the firms come from `src/data/club.ts`. The speaker firms appear here and nowhere else on the page. Naming a firm is not an endorsement claim.
 - No photo, no `Who has spoken at MSI` section and no `Sustainable finance is a way into banking` block.
 
 
@@ -118,7 +119,7 @@ The Contact page exists only when the contact form is switched on. The site chec
   - `What is this about?` — required. Choices: `Recruiting or meeting members` · `Speaking at MSI` · `Joining MSI` · `Something else`. None is chosen to start with.
   - `Message` — required, 10 to 4,000 characters. Hint: `10 to 4,000 characters.`
   - A hidden field that people never see, labelled `Leave this field empty`. Robots fill it in; a message that fills it is thrown away silently.
-- Button: `Send message`. Under it: `Your message goes to the MSI board. See Privacy.` (`Privacy` links to /privacy/.)
+- Button: `Send message`. Under it: `Your message goes to the MSI board.`
 - While sending, the button reads `Sending…` and cannot be pressed again.
 - On success the form is replaced by: `Your message has been sent to the MSI board.` and a link `Back to the home page`.
 - Field messages: `Enter your name.` · `Enter a valid email address.` · `Choose what this is about.` · `Write at least 10 characters.` · `Keep the message to 4,000 characters or fewer.` · `Keep this to 160 characters or fewer.`
@@ -135,12 +136,6 @@ The Contact page exists only when the contact form is switched on. The site chec
 - Consent heading `Choose what appears on the public site` — checkboxes: `My name, class year and program` · `My headshot` · `My LinkedIn link` · `My placements` · `My name next to my placements`. Note: `Nothing appears publicly until the board approves your profile. You can unpublish or delete your profile at any time.`
 - Buttons: `Save draft` · `Submit for approval` · `Delete my profile`. Status line: `Draft` / `Waiting for board approval` / `Published` / `Changes requested: {note}`.
 - `/members/admin` — H1 `Board admin` — tabs: `Roster` (intro: `People on this list are confirmed members. Approving a profile adds its owner automatically.` Add/remove umich emails, paste a list), `Review` (each submitter's email, a `New` badge for people not yet on the roster, approve / request changes / `Delete` with the confirm `Delete this profile? This cannot be undone.` then `Profile deleted.`; below it a `Published` list with `Unpublish` and a required note), `Board titles` (every submitted or approved profile, name and email; assign title and display order), `Messages` (contact form messages, newest first; the tab shows how many are waiting, such as `Messages (2)`. Each card has the name, the email as a link, the organization, the topic, the date and time, the message with its line breaks, a `New` or `Handled` tag, `Mark handled` or `Reopen`, and `Delete` (asks first). `Delete all handled` removes every handled message. Empty: `No messages.` If the form is not installed: `The contact form is not switched on. Run supabase/03_contact.sql in Supabase, then republish the site.`), `Export` (CSV).
-
-## Privacy (`/privacy`)
-
-- Title: `Privacy | Michigan Sustainable Investments`
-- H1: `Privacy`
-- Plain statements: what is collected (name, umich email, class year, major, LinkedIn URL, headshot, bio, placements); why (to publish the Leadership and Placements pages and manage the roster); who sees it (the member and board administrators; the public only sees fields the member chose to publish, after board approval); where it is stored (the club's hosted database); sign-in (Google, limited to basic profile and email); deletion (members can delete their profile at any time from the profile page, which removes it from the next site update); a `Contact` heading and line only when there is a contact address (`{contactEmail}`) or the contact form is on (`Use the contact form.` linking to /contact/); with neither, the heading and line are left out. When the contact form is on, a `Contact form` section is added: `The contact form stores your name, email address, organization (if you give one) and your message. Only the board can read it. The board deletes a message on request.`
 
 ## Search and AI facts (not visible on the pages)
 

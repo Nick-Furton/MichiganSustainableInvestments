@@ -14,7 +14,7 @@ export async function GET() {
     '',
     `> ${club.descriptor} Student-run, founded ${club.founded}. Membership by application.`,
     '',
-    `${club.name} (${club.shortName}) is a student organization at the ${club.university}. It is not an official unit of the University. It was founded in ${club.founded} as the ${club.formerName}.`,
+    `${club.name} (${club.shortName}) is an official student club of the Ross School of Business at the ${club.university}. It was founded in ${club.founded} as the ${club.formerName}.`,
     '',
     '## Pages',
     `- [Who We Are](${abs('who-we-are/')}): what the club does, the program, and who has spoken`,

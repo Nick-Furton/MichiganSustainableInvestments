@@ -26,7 +26,7 @@ const sym = club.symposium;
       <p>Sessions cover finance recruiting: building a résumé, networking and interviewing.</p>
       <h3>Speakers and the Symposium</h3>
       <p>
-        {`MSI hosts investors and operators on campus. Its symposium ran ${numberWord(sym.count)} times between ${sym.firstYear} and ${sym.lastYear}`}{club.speakerFirms.length > 0 ? `, with speakers from ${listAnd(club.speakerFirms)}.` : '.'}
+        {`MSI has hosted ${numberWord(sym.count)} symposiums since ${sym.firstYear}, hosting investors and operators.`}{club.speakerFirms.length > 0 ? ` Speakers have come from ${listAnd(club.speakerFirms)}.` : ''}
       </p>
     </div>
   </section>
