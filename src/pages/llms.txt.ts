@@ -27,7 +27,7 @@ export async function GET() {
     `- Founded: ${club.founded}`,
     `- Formerly: ${club.formerName} (renamed ${club.name} in ${club.renamedYear})`,
     ...(club.dues ? [`- Dues: ${club.dues}`] : []),
-    `- Symposia held: ${club.symposium.count} (${club.symposium.firstYear} to ${club.symposium.lastYear})`,
+    `- Symposia held: ${club.symposium.count} (since ${club.symposium.firstYear})`,
     ...(club.speakerFirms.length ? [`- Symposium speaker affiliations: ${club.speakerFirms.join(', ')}`] : []),
     ...(club.contactEmail ? [`- Contact: ${club.contactEmail}`] : []),
     '',

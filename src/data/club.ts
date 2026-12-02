@@ -30,8 +30,8 @@ export const club = {
   renamedYear: 2024,
   // Dues, written as it should read on the page. Empty hides the dues row and the dues question.
   dues: '$25 per semester',
-  // Symposium count and the first and last year it was held.
-  symposium: { count: 5, firstYear: 2019, lastYear: 2024 },
+  // Symposium count and the first year it was held. Pages and the facts file say "since {firstYear}".
+  symposium: { count: 5, firstYear: 2019 },
   // Firms that have sent symposium speakers (plain text, no logos). Empty list hides the speaker sentence.
   speakerFirms: ['Goldman Sachs', 'Pfizer', 'Orrick', 'Impact Engine', 'Total Impact Capital'],
   // Public contact address of the VP of External. Empty hides it.
