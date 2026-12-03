@@ -28,6 +28,7 @@ energy-capital-partners.svg  Energy Capital Partners Logo.svg. Changed: the dark
 evercore.svg            Evercore logo.svg
 insight-partners.svg    Insight Partners Logo - svg.svg
 orix.svg                ORIX Logo.svg (shown for ORIX Asia Capital)
+rbc-capital-markets.svg RBC Capital Markets Logo.svg
 td-securities.svg       TD Securities logo.svg
 
 From English Wikipedia (en.wikipedia.org), a logo file used there to identify the firm. Added December 2026:
@@ -44,6 +45,7 @@ brighton-park.png       bpc.com (Brighton Park Capital)
 cohnreznick.svg         cohnreznick.com
 millennium.svg          mlp.com (Millennium Management)
 partners-group.svg      partnersgroup.com
+pgim.svg                pgim.com (shown for PGIM Real Estate)
 
 From each firm's own website, adapted for a white background. These sites only publish a version with
 white lettering for dark backgrounds, so the lettering was set in a dark colour. Shapes are unchanged.
@@ -60,8 +62,8 @@ without extra margin. The artwork itself is unchanged except where noted above.
 Not shown at present: these files stay here in case the firm returns to the page once someone from MSI
 who worked there is confirmed (December 2026 check):
 bregal-sagemount.svg, capital-group.svg, corbin.png, jefferies.svg, keybanc.svg, kkr.svg,
-lincoln-international.svg, marathon-capital.svg, mizuho.svg, moelis.svg, morningstar.svg,
-power-sustainable.png, silver-point.png, ta-associates.svg, ubs.png, william-blair.svg, wynnchurch.png
+lincoln-international.svg, marathon-capital.svg, mizuho.svg, morningstar.svg,
+power-sustainable.png, silver-point.png, ta-associates.svg, ubs.png, wynnchurch.png
 
 To replace a logo, drop the new file in this folder under the same name. To add a firm, add the file here
 and a line in src/data/firms.ts. A firm with no `logo` is shown as its name in type. SVG files are shown
