@@ -268,10 +268,10 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(plText.includes('MSI alumni have gone on to work at these firms.'), name, 'placements intro line');
   ok(!/Internship and full-time offers accepted by MSI members|MSI publishes placements as members report them|sign in to add yours/i.test(plText), name, 'old placements lead, empty state or sign-in link is back');
   const groupHeads = [...plHtml.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
-  ok(groupHeads.slice(0, 3).join('|') === 'Investment banks|Private equity and credit|Asset management', name, `placements groups (got ${groupHeads.join(', ')})`);
-  ok(groupHeads.slice(0, 3).join('|') === FIRM_GROUPS.map((g) => g.title).join('|'), name, 'placements groups must match src/data/firms.ts');
+  ok(groupHeads.slice(0, 4).join('|') === 'Investment banks|Private equity and credit|Asset management|Consulting', name, `placements groups (got ${groupHeads.join(', ')})`);
+  ok(groupHeads.slice(0, FIRM_GROUPS.length).join('|') === FIRM_GROUPS.map((g) => g.title).join('|'), name, 'placements groups must match src/data/firms.ts');
   const tiles = [...plHtml.matchAll(/<li class="firm-tile">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
-  ok(tiles.length === 24 && FIRM_NAMES.length === 24, name, `placements needs 24 firm tiles (page ${tiles.length}, list ${FIRM_NAMES.length})`);
+  ok(tiles.length === FIRM_NAMES.length && FIRM_NAMES.length >= 12, name, `placements needs one tile per firm in src/data/firms.ts (page ${tiles.length}, list ${FIRM_NAMES.length})`);
   const alts = [];
   for (const t of tiles) {
     const img = /<img\b[^>]*>/.exec(t);

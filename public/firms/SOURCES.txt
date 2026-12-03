@@ -1,6 +1,6 @@
 Firm logos shown on the Placements page (src/data/firms.ts lists the firms and their files).
 Each logo is a trademark of its owner and is shown only to identify the firm. It does not imply
-sponsorship or endorsement. Collected November 2026.
+sponsorship or endorsement. First set collected November 2026; added December 2026 as marked.
 
 From Wikimedia Commons (commons.wikimedia.org), unchanged unless noted:
 apollo.svg              Apollo Global Management logo.svg
@@ -18,6 +18,20 @@ santander.svg           Banco Santander Logotipo.svg
 ta-associates.svg       TA Associates logo.svg
 ubs.png                 UBS Logo.png
 william-blair.svg       William Blair wordmark.svg
+Added December 2026:
+apax.svg                Apax logo.svg
+bain.svg                Bain & Company logo.svg
+barclays.svg            Barclays-Logo.svg
+citi.svg                Citi logo March 2023.svg
+energy-capital-partners.svg  Energy Capital Partners Logo.svg. Changed: the dark box behind the letters was
+                        removed and the letters set in the box colour, which is the firm's plain wordmark.
+evercore.svg            Evercore logo.svg
+insight-partners.svg    Insight Partners Logo - svg.svg
+orix.svg                ORIX Logo.svg (shown for ORIX Asia Capital)
+td-securities.svg       TD Securities logo.svg
+
+From English Wikipedia (en.wikipedia.org), a logo file used there to identify the firm. Added December 2026:
+ares.svg                Ares Management logo.svg
 
 From each firm's own website (the logo in its page header or footer):
 bregal-sagemount.svg    sagemount.com
@@ -25,6 +39,11 @@ capital-group.svg       capitalgroup.com
 lincoln-international.svg  lincolninternational.com
 marathon-capital.svg    marathoncapital.com
 power-sustainable.png   powersustainable.com
+Added December 2026:
+brighton-park.png       bpc.com (Brighton Park Capital)
+cohnreznick.svg         cohnreznick.com
+millennium.svg          mlp.com (Millennium Management)
+partners-group.svg      partnersgroup.com
 
 From each firm's own website, adapted for a white background. These sites only publish a version with
 white lettering for dark backgrounds, so the lettering was set in a dark colour. Shapes are unchanged.
@@ -33,6 +52,16 @@ keybanc.svg             key.com, KeyBanc Capital Markets (lettering to black; re
 moelis.svg              moelis.com (lettering to the firm's dark navy)
 silver-point.png        silverpointcapital.com (white artwork to near-black)
 wynnchurch.png          wynnchurch.com (lettering to near-black; blue square untouched)
+jordan-park.png         jordanpark.com (lettering to the site's navy; emblem untouched). Added December 2026.
+
+The December 2026 SVG files had their viewBox tightened to the drawn artwork, so each one sits in its tile
+without extra margin. The artwork itself is unchanged except where noted above.
+
+Not shown at present: these files stay here in case the firm returns to the page once someone from MSI
+who worked there is confirmed (December 2026 check):
+bregal-sagemount.svg, capital-group.svg, corbin.png, jefferies.svg, keybanc.svg, kkr.svg,
+lincoln-international.svg, marathon-capital.svg, mizuho.svg, moelis.svg, morningstar.svg,
+power-sustainable.png, silver-point.png, ta-associates.svg, ubs.png, william-blair.svg, wynnchurch.png
 
 To replace a logo, drop the new file in this folder under the same name. To add a firm, add the file here
 and a line in src/data/firms.ts. A firm with no `logo` is shown as its name in type. SVG files are shown

@@ -1,6 +1,9 @@
 // Firms where MSI alumni have worked, shown on the Placements page as a logo wall. No names are published.
-// Source: the club's board, from its own alumni records (November 2026). Add or remove a firm only on the
-// board's say-so. `logo` is a file in public/firms/; a firm without one is set in type.
+// Every firm here is backed by at least one named person in the board's private placements record, which is
+// kept outside this public repo (checked December 2026). The rule: someone from MSI works or worked there
+// full-time, found with medium confidence or better. Internships are recorded but do not add a firm.
+// Add or remove a firm only on the board's say-so, and add the person to the private record first.
+// `logo` is a file in public/firms/; a firm without one is set in type.
 export type Firm = { name: string; logo?: string };
 export type FirmGroup = { title: string; firms: Firm[] };
 
@@ -8,40 +11,45 @@ export const firmGroups: FirmGroup[] = [
   {
     title: 'Investment banks',
     firms: [
-      { name: 'Moelis & Company', logo: 'moelis.svg' },
       { name: 'Morgan Stanley', logo: 'morgan-stanley.svg' },
       { name: 'Bank of America', logo: 'bank-of-america.svg' },
-      { name: 'UBS', logo: 'ubs.png' },
-      { name: 'Jefferies', logo: 'jefferies.svg' },
+      { name: 'Citi', logo: 'citi.svg' },
+      { name: 'Barclays', logo: 'barclays.svg' },
+      { name: 'Evercore', logo: 'evercore.svg' },
       { name: 'Guggenheim Partners', logo: 'guggenheim.svg' },
-      { name: 'William Blair', logo: 'william-blair.svg' },
-      { name: 'Lincoln International', logo: 'lincoln-international.svg' },
-      { name: 'Mizuho', logo: 'mizuho.svg' },
       { name: 'Santander', logo: 'santander.svg' },
-      { name: 'KeyBanc Capital Markets', logo: 'keybanc.svg' },
-      { name: 'Marathon Capital', logo: 'marathon-capital.svg' },
+      { name: 'TD Securities', logo: 'td-securities.svg' },
     ],
   },
   {
     title: 'Private equity and credit',
     firms: [
-      { name: 'KKR', logo: 'kkr.svg' },
       { name: 'Blackstone', logo: 'blackstone.svg' },
       { name: 'Apollo Global Management', logo: 'apollo.svg' },
-      { name: 'TA Associates', logo: 'ta-associates.svg' },
-      { name: 'Wynnchurch Capital', logo: 'wynnchurch.png' },
-      { name: 'Bregal Sagemount', logo: 'bregal-sagemount.svg' },
-      { name: 'Silver Point Capital', logo: 'silver-point.png' },
+      { name: 'Ares Management', logo: 'ares.svg' },
+      { name: 'Apax Partners', logo: 'apax.svg' },
+      { name: 'Partners Group', logo: 'partners-group.svg' },
+      { name: 'Energy Capital Partners', logo: 'energy-capital-partners.svg' },
+      { name: 'Insight Partners', logo: 'insight-partners.svg' },
+      { name: 'Brighton Park Capital', logo: 'brighton-park.png' },
+      { name: 'ORIX Asia Capital', logo: 'orix.svg' },
+      { name: 'Bluestone Investment Partners' },
     ],
   },
   {
     title: 'Asset management',
     firms: [
       { name: 'BlackRock', logo: 'blackrock.svg' },
-      { name: 'Capital Group', logo: 'capital-group.svg' },
-      { name: 'Morningstar', logo: 'morningstar.svg' },
-      { name: 'Power Sustainable', logo: 'power-sustainable.png' },
-      { name: 'Corbin Capital Partners', logo: 'corbin.png' },
+      { name: 'Millennium', logo: 'millennium.svg' },
+      { name: 'Jordan Park', logo: 'jordan-park.png' },
+      { name: 'Sona Asset Management' },
+    ],
+  },
+  {
+    title: 'Consulting',
+    firms: [
+      { name: 'Bain & Company', logo: 'bain.svg' },
+      { name: 'CohnReznick', logo: 'cohnreznick.svg' },
     ],
   },
 ];

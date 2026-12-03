@@ -15,7 +15,7 @@ The Who We Are page description fits the 165-character limit the site tests enfo
 
 ## Also do
 - [ ] Contact email (optional): set `contactEmail` in `src/data/club.ts`. It goes into llms.txt and the facts search engines read; it is not printed on a page.
-- [ ] Confirm the firm list on the Placements page (`src/data/firms.ts`). The board must agree that every firm and logo belongs there.
+- [x] Firm list on the Placements page checked against named people (2026-12-03). Every firm in `src/data/firms.ts` is backed by someone from MSI in the board's private placements record, which stays outside this public repo. Firms with no one confirmed were taken off; their logo files stay in `public/firms/` in case they return.
 - [ ] Run `supabase/03_contact.sql` to switch on the contact form (see step 3 in `docs/SETUP.md`). Until it is run, the site has no Contact page and the home page shows Member sign-in as its second button.
 - [ ] Social links: fill `social` in `src/data/club.ts`. Empty ones are hidden.
 - [ ] Selectivity line (optional): set `selectivity` in `src/data/club.ts` (term, applied, admitted) to show "In {term}, {applied} students applied and {admitted} were admitted." on the Recruitment and home pages. It stays hidden until all three are set.
