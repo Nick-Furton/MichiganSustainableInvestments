@@ -42,7 +42,7 @@ export const club = {
   // "In {term}, {applied} students applied and {admitted} were admitted." on the Join page and the home page.
   // Leave term empty (or either number 0) to show nothing. Example term: 'Fall 2026'.
   selectivity: { term: '', applied: 0, admitted: 0 },
-  // Application cycle. state: 'unannounced' | 'scheduled' | 'open'.
+  // Application cycle for analyst positions (general membership is open). state: 'unannounced' | 'scheduled' | 'open'.
   // opens / closes: dates written YYYY-MM-DD. applyUrl: the application form address (needed for the Apply now button).
   application: {
     state: 'unannounced' as ApplicationState,

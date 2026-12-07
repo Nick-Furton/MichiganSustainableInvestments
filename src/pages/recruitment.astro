@@ -7,28 +7,41 @@ const crumbs = [{ name: 'Recruitment', path: 'recruitment/' }];
 const a = club.application;
 const closes = formatDate(a.closes);
 const opens = formatDate(a.opens);
-let status = 'Applications are closed. Dates for the next cycle have not been announced.';
+// Applications are for analyst positions (general membership is open). With no cycle open or dated there is
+// no status sentence: the page does not announce that applications are closed.
+let status = '';
 let showApply = false;
-if (a.state === 'open' && closes) { status = `Applications are open until ${closes}.`; showApply = !!a.applyUrl; }
-else if (a.state === 'scheduled' && opens) status = `Applications open ${opens}.`;
+if (a.state === 'open' && closes) { status = `Analyst applications are open until ${closes}.`; showApply = !!a.applyUrl; }
+else if (a.state === 'scheduled' && opens) status = `Analyst applications open ${opens}.`;
 const interest = club.interestForm;
 ---
 <Base
   path="recruitment/"
   crumbs={crumbs}
   title="Recruitment | Michigan Sustainable Investments"
-  description="How to join Michigan Sustainable Investments (MSI) at the University of Michigan. Membership is by application."
+  description="How to join Michigan Sustainable Investments (MSI) at the University of Michigan. General membership is open. Analyst positions are by application."
 >
-  <PageHead title="Recruitment" lead="Membership is by application.">
+  <PageHead title="Recruitment" lead="General membership is open. Analyst positions are by application.">
     {selectivity && <p class="lead selectivity">{selectivity}</p>}
   </PageHead>
-  <section class="section-tight">
-    <div class="wrap">
-      <div class="status-block">
-        <p>{status}</p>
-        {interest.url && <p>{interest.term ? `For ${interest.term}, fill out the ` : 'Fill out the '}<a href={interest.url} rel="noopener">Interest Form</a>.</p>}
-        {showApply && <a class="btn btn-dark" href={a.applyUrl}>Apply now</a>}
+  {(status || interest.url) && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="status-block">
+          {status && <p>{status}</p>}
+          {interest.url && <p>{interest.term ? `For ${interest.term}, fill out the ` : 'Fill out the '}<a href={interest.url} rel="noopener">Interest Form</a>.</p>}
+          {showApply && <a class="btn btn-dark" href={a.applyUrl}>Apply now</a>}
+        </div>
       </div>
+    </section>
+  )}
+  <section class="section-tight">
+    <div class="wrap prose">
+      <h2>Positions</h2>
+      <h3>General member</h3>
+      <p>General membership is open. In future cycles, general members get priority over new applicants for analyst positions. Priority does not guarantee a position.</p>
+      <h3>Analyst</h3>
+      <p>Analyst positions are by application. The application has one interview round, and every applicant is interviewed. An interview does not guarantee a position.</p>
     </div>
   </section>
   {club.dues && (

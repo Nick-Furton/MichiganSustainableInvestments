@@ -25,7 +25,7 @@ const DISCLAIMER = 'Michigan Sustainable Investments is an official student club
 const HOME_NOTICE = 'MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
 const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024.';
 // Wording that was removed on purpose. It must not come back on any page.
-const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit'];
+const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
@@ -309,7 +309,11 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   }
   const recr = visibleText(htmlOf.get(join(dir, 'recruitment/index.html')));
   ok(!/How do members get listed|Is MSI part of the University/.test(recr), name, 'the recruitment question list must be gone');
-  ok(APPLY_OFFERED || recr.includes('Applications are closed. Dates for the next cycle have not been announced.'), name, 'recruitment closed wording');
+  const recrHtml = htmlOf.get(join(dir, 'recruitment/index.html'));
+  ok(recr.includes('General membership is open. Analyst positions are by application.'), name, 'recruitment lead wording');
+  ok(/<h2>Positions<\/h2>/.test(recrHtml) && /<h3>General member<\/h3>/.test(recrHtml) && /<h3>Analyst<\/h3>/.test(recrHtml), name, 'recruitment needs its Positions section with both positions');
+  ok(recr.includes('every applicant is interviewed') && recr.includes('An interview does not guarantee a position.') && recr.includes('Priority does not guarantee a position.'), name, 'recruitment must say that neither an interview nor priority guarantees a position');
+  ok(APPLY_OFFERED || INTEREST_URL || !/class="status-block"/.test(recrHtml), name, 'the status box must be left out when it has nothing to say');
   ok(!DUES || (/<h2>Dues<\/h2>/.test(htmlOf.get(join(dir, 'recruitment/index.html'))) && recr.includes(DUES)), name, 'recruitment needs its Dues section when dues are set');
   // The Interest Form link shows only while a form address is set; the words "Interest Form" are the link.
   const interestLinks = [...htmlOf.get(join(dir, 'recruitment/index.html')).matchAll(/<a href="([^"]+)"[^>]*>Interest Form<\/a>/g)].map((m) => decode(m[1]));

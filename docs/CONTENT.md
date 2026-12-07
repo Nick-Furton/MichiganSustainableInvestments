@@ -94,15 +94,18 @@ Absorbs the old Program page.
 ## Recruitment (`/recruitment/`)
 
 - Title: `Recruitment | Michigan Sustainable Investments`
-- Description: `How to join Michigan Sustainable Investments (MSI) at the University of Michigan. Membership is by application.`
+- Description: `How to join Michigan Sustainable Investments (MSI) at the University of Michigan. General membership is open. Analyst positions are by application.`
 - H1: `Recruitment`
-- Lead: `Membership is by application.`
+- Lead: `General membership is open. Analyst positions are by application.`
 - Under the lead, when `selectivity` is set in `club.ts`: `In {term}, {applied} students applied and {admitted} were admitted.` (hidden otherwise)
-- Status block, driven by `club.ts`:
-  - open: `Applications are open until {closes}.` + button `Apply now` → application link
-  - scheduled: `Applications open {opens}.`
-  - default (closed): `Applications are closed. Dates for the next cycle have not been announced.`
-- In the status block, under the status sentence, when `interestForm.url` is set in `club.ts`: `For {term}, fill out the Interest Form.` The words `Interest Form` are the link (→ the Google Form). For example `For Winter 2027, fill out the Interest Form.` Hidden otherwise.
+- Status block, driven by `club.ts`. Applications are for analyst positions:
+  - open: `Analyst applications are open until {closes}.` + button `Apply now` → application link
+  - scheduled: `Analyst applications open {opens}.`
+  - default (no cycle open or dated): no status sentence. **The page does not say `Applications are closed. Dates for the next cycle have not been announced.`** (removed in December 2026 at the club's request; the test suite keeps it off every page).
+- In the status block, under the status sentence, when `interestForm.url` is set in `club.ts`: `For {term}, fill out the Interest Form.` The words `Interest Form` are the link (→ the Google Form). For example `For Winter 2027, fill out the Interest Form.` Hidden otherwise. With no status sentence and no form address, the whole status block is left out.
+- H2 `Positions`, then two H3 blocks:
+  - `General member` — `General membership is open. In future cycles, general members get priority over new applicants for analyst positions. Priority does not guarantee a position.`
+  - `Analyst` — `Analyst positions are by application. The application has one interview round, and every applicant is interviewed. An interview does not guarantee a position.`
 - H2 `Dues` (only when `dues` is set in `club.ts`): `{dues}.` For example `$25 per semester.`
 - There is no questions list. The facts it held live in one place each (see Global).
 
