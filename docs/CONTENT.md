@@ -38,7 +38,7 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 The home page is a one-screen landing page. It has no site header and no site footer, and it is built to fit the window without scrolling.
 
 - Title: `Michigan Sustainable Investments | University of Michigan`
-- Description: `Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. Founded in 2019. Membership by application.`
+- Description: `Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. Founded in 2019. General membership is open.`
 - Photo: placeholder `presenting-hero.jpg` (`src/assets/placeholder/presenting-hero.jpg`), on the left on a wide screen. On a narrow screen it becomes a band across the top with the name on it. Alt text is the placeholder alt text under Global.
 - H1: `Michigan Sustainable Investments`, plain text (no underline or highlight), with the club mark and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
 - Lead: `Welcome to MSI, Michigan's sustainable investing club. Members prepare for careers in investment banking, private equity and asset management.`

@@ -12,7 +12,7 @@ export async function GET() {
   const lines = [
     `# ${club.name}`,
     '',
-    `> ${club.descriptor} Student-run, founded ${club.founded}. Membership by application.`,
+    `> ${club.descriptor} Student-run, founded ${club.founded}. General membership is open. Analyst positions are by application.`,
     '',
     `${club.name} (${club.shortName}) is an official student club of the Ross School of Business at the ${club.university}. It was founded in ${club.founded} as the ${club.formerName}.`,
     '',
