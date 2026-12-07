@@ -102,6 +102,7 @@ Absorbs the old Program page.
   - open: `Applications are open until {closes}.` + button `Apply now` → application link
   - scheduled: `Applications open {opens}.`
   - default (closed): `Applications are closed. Dates for the next cycle have not been announced.`
+- In the status block, under the status sentence, when `interestForm.url` is set in `club.ts`: `For {term}, fill out the Interest Form.` The words `Interest Form` are the link (→ the Google Form). For example `For Winter 2027, fill out the Interest Form.` Hidden otherwise.
 - H2 `Dues` (only when `dues` is set in `club.ts`): `{dues}.` For example `$25 per semester.`
 - There is no questions list. The facts it held live in one place each (see Global).
 

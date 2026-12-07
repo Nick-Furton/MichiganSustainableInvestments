@@ -29,6 +29,9 @@ const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustai
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
+const INTEREST_SRC = CLUB_SRC.slice(CLUB_SRC.indexOf('interestForm:'));
+const INTEREST_TERM = (/term:\s*'([^']*)'/.exec(INTEREST_SRC) || [])[1] || '';
+const INTEREST_URL = (/url:\s*'([^']*)'/.exec(INTEREST_SRC) || [])[1] || '';
 const count = (text, needle) => text.split(needle).length - 1;
 const MEMBER_COUNT = /\b\d[\d,]*\+?\s+(?:(?:active|current|student|undergraduate)\s+)?members\b|\bmembers\s*[:\-]\s*\d/i;
 
@@ -308,6 +311,10 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(!/How do members get listed|Is MSI part of the University/.test(recr), name, 'the recruitment question list must be gone');
   ok(APPLY_OFFERED || recr.includes('Applications are closed. Dates for the next cycle have not been announced.'), name, 'recruitment closed wording');
   ok(!DUES || (/<h2>Dues<\/h2>/.test(htmlOf.get(join(dir, 'recruitment/index.html'))) && recr.includes(DUES)), name, 'recruitment needs its Dues section when dues are set');
+  // The Interest Form link shows only while a form address is set; the words "Interest Form" are the link.
+  const interestLinks = [...htmlOf.get(join(dir, 'recruitment/index.html')).matchAll(/<a href="([^"]+)"[^>]*>Interest Form<\/a>/g)].map((m) => decode(m[1]));
+  ok(INTEREST_URL ? interestLinks.length === 1 && interestLinks[0] === INTEREST_URL : !/Interest Form/.test(recr), name, 'recruitment must link the words Interest Form to the form exactly once, and only when interestForm.url is set');
+  ok(!INTEREST_URL || recr.includes(`${INTEREST_TERM ? `For ${INTEREST_TERM}, fill out the` : 'Fill out the'} Interest Form .`) || recr.includes(`${INTEREST_TERM ? `For ${INTEREST_TERM}, fill out the` : 'Fill out the'} Interest Form.`), name, 'recruitment Interest Form sentence wording');
   ok(!/Key facts|fact-num/.test(home), name, 'home facts strip must be gone');
   ok(!/students applied/.test(home + htmlOf.get(join(dir, 'recruitment/index.html'))), name, 'selectivity sentence must not show while empty');
   // JS bundles: demo code only in sample builds

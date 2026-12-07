@@ -11,6 +11,7 @@ let status = 'Applications are closed. Dates for the next cycle have not been an
 let showApply = false;
 if (a.state === 'open' && closes) { status = `Applications are open until ${closes}.`; showApply = !!a.applyUrl; }
 else if (a.state === 'scheduled' && opens) status = `Applications open ${opens}.`;
+const interest = club.interestForm;
 ---
 <Base
   path="recruitment/"
@@ -25,6 +26,7 @@ else if (a.state === 'scheduled' && opens) status = `Applications open ${opens}.
     <div class="wrap">
       <div class="status-block">
         <p>{status}</p>
+        {interest.url && <p>{interest.term ? `For ${interest.term}, fill out the ` : 'Fill out the '}<a href={interest.url} rel="noopener">Interest Form</a>.</p>}
         {showApply && <a class="btn btn-dark" href={a.applyUrl}>Apply now</a>}
       </div>
     </div>

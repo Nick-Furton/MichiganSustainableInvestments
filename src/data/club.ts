@@ -50,6 +50,13 @@ export const club = {
     closes: '',
     applyUrl: '',
   },
+  // Interest form for a coming term. With a url set, the Recruitment page's status box adds the sentence
+  // "For {term}, fill out the Interest Form." with the words "Interest Form" linked to url.
+  // Empty url hides the sentence. Empty term drops the "For {term}," part.
+  interestForm: {
+    term: 'Winter 2027',
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSek6ferUMpKD6CxnshIPgUfwVBHhd63cR8BsiRAo0vTflMSxw/viewform',
+  },
 };
 
 // Apply is offered only while a cycle is open or has dates. Otherwise the button would lead nowhere.
