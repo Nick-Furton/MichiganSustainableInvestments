@@ -70,7 +70,14 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* Every page is at least one screen tall. The page body takes the spare height, so the footer line sits at
+     the bottom of the screen even on a short page such as Member Sign-In. */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
+main { flex: 1 0 auto; }
 ::selection { background: var(--oxblood); color: var(--white); }
 img, svg { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
