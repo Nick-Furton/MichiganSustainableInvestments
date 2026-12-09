@@ -42,14 +42,12 @@ const interest = club.interestForm;
       <p>General membership is open. In future cycles, general members get priority over new applicants for analyst positions. Priority does not guarantee a position.</p>
       <h3>Analyst</h3>
       <p>Analyst positions are by application. The application has one interview round, and every applicant is interviewed. An interview does not guarantee a position.</p>
+      {club.dues && (
+        <>
+          <h2>Dues</h2>
+          <p>{`${club.dues}.`}</p>
+        </>
+      )}
     </div>
   </section>
-  {club.dues && (
-    <section class="section-tight">
-      <div class="wrap prose">
-        <h2>Dues</h2>
-        <p>{`${club.dues}.`}</p>
-      </div>
-    </section>
-  )}
 </Base>

@@ -147,11 +147,11 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .nav-list { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .nav-list li { margin: 0; }
 .nav-list a { display: inline-block; font-family: var(--font); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--body); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
-.nav-list a:focus-visible, .nav-signin:focus-visible { color: var(--white); border-bottom-color: var(--line-strong); }
+.nav-list a:focus-visible { color: var(--white); border-bottom-color: var(--line-strong); }
 @media (hover: hover) and (pointer: fine) { .nav-list a:hover { color: var(--white); border-bottom-color: var(--line-strong); } }
 /* Bigger touch areas for small links, without moving anything on the page. */
-.nav-list a, .nav-signin, .landing-legal a, .person-body a { position: relative; }
-.nav-list a::after, .nav-signin::after, .landing-legal a::after, .person-body a::after { content: ''; position: absolute; inset: -10px -5px; }
+.nav-list a, .person-body a { position: relative; }
+.nav-list a::after, .person-body a::after { content: ''; position: absolute; inset: -10px -5px; }
 .nav-list a[aria-current='page'] { color: var(--white); border-bottom-color: var(--brass); }
 .nav-toggle { display: none; width: 48px; height: 48px; border-radius: 0; background: transparent; border: 1px solid var(--line-strong); cursor: pointer; align-items: center; justify-content: center; transition: transform var(--dur-press) var(--ease-out); }
 .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { display: block; width: 18px; height: 2px; background: var(--white); position: relative; transition: transform 200ms var(--ease-out), background-color 120ms ease; }
@@ -162,10 +162,6 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .nav-toggle[aria-expanded='true'] .bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded='true'] .bars::after { transform: translateY(-6px) rotate(-45deg); }
 .nav-cta { display: inline-flex; }
-/* Member sign-in: a quiet text link. It matters to members, not to visitors. */
-.nav-signin { font-family: var(--font); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease; }
-@media (hover: hover) and (pointer: fine) { .nav-signin:hover { color: var(--white); border-bottom-color: var(--line-strong); } }
-.nav-signin[aria-current='page'] { color: var(--white); border-bottom-color: var(--brass); }
 
 @media (max-width: 1129px) {
   .js .nav-toggle { display: inline-flex; }
@@ -176,7 +172,6 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
   .js .nav-list a { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 0.875rem; }
   .js .nav-list a[aria-current='page'] { border-bottom-color: var(--brass); }
   .js .nav-cta { align-self: flex-start; }
-  .js .nav-signin { align-self: flex-start; font-size: 0.875rem; }
   /* Without JavaScript the menu simply wraps under the logo. */
   html:not(.js) .header-inner { flex-wrap: wrap; padding-block: 12px; }
   html:not(.js) .nav, html:not(.js) .nav-list { flex-wrap: wrap; gap: 8px 18px; }
@@ -191,7 +186,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .landing { --pad: clamp(24px, 5vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .landing-photo { position: relative; margin: 0; min-height: 0; overflow: hidden; background: var(--black); }
 .landing-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
-/* The right half is a column: the name and links sit in the middle of the space above the small print. */
+/* The right half is a column: the name and the tabs sit in the middle of it. */
 .landing-panel { display: flex; flex-direction: column; min-width: 0; padding-inline: var(--pad); max-width: calc(620px + 2 * var(--pad)); }
 .landing-brand { margin-top: auto; padding-top: clamp(12px, 3.5vh - 10px, 40px); color: var(--white); }
 /* The mark sits above the name. */
@@ -199,7 +194,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .landing-brand h1 { font-size: clamp(2rem, min(3.8vw, 7.2vh), 3.75rem); line-height: 1.04; letter-spacing: -0.015em; font-weight: 400; }
 /* The line under the name is two short lines: the school, then the University. */
 .landing-sub { margin: clamp(10px, 1.8vh, 18px) 0 0; font-family: var(--font); font-size: 0.8125rem; line-height: 1.5; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
-.landing-body { padding-top: clamp(12px, 2.4vh, 24px); }
+.landing-body { padding-top: clamp(12px, 2.4vh, 24px); margin-bottom: auto; padding-bottom: clamp(16px, 3.4vh, 40px); }
 .landing-lead { margin: 0 0 clamp(14px, 2.8vh, 28px); font-size: clamp(1.0625rem, 2.6vh, 1.3125rem); line-height: 1.45; max-width: 34em; }
 .landing-nav ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .btn-row + .landing-nav ul { margin-top: clamp(16px, 3vh, 30px); }
@@ -221,27 +216,25 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
   .landing-nav a:hover .landing-arrow { transform: translateX(4px); color: var(--white); }
 }
 .landing-nav a:active > span { transform: translateX(14px) scale(0.98); }
-.landing-legal { margin: auto 0 0; padding-block: clamp(12px, 2.2vh, 24px) clamp(12px, 2.4vh, 26px); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
-/* A short, wide window: the four links sit two by two. */
+/* A short, wide window: the tabs sit two across. */
 @media (min-width: 861px) and (max-height: 640px) { .landing-nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }
 /* Narrow screens: the photo becomes a band across the top with the name set on it. The band takes whatever
    height is left over, so the page still fills exactly one screen on a phone. */
 @media (max-width: 860px) {
-  .landing { --pad: clamp(18px, 5.5vw, 40px); grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; }
+  .landing { --pad: clamp(18px, 5.5vw, 40px); grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
   .landing-panel { display: contents; }
   .landing-photo, .landing-brand { grid-column: 1; grid-row: 1; }
   .landing-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .15) 0%, rgba(0, 0, 0, .55) 40%, rgba(0, 0, 0, 1) 100%); }
-  .landing-brand, .landing-body, .landing-legal { padding-inline: var(--pad); max-width: calc(620px + 2 * var(--pad)); }
+  .landing-brand, .landing-body { padding-inline: var(--pad); max-width: calc(620px + 2 * var(--pad)); }
   .landing-brand { position: relative; z-index: 1; align-self: end; margin-top: 0; padding-block: 16px 18px; }
   .landing-brand h1 { font-size: clamp(1.8125rem, 8.2vw, 2.875rem); }
   .landing-mark { height: 46px; margin-bottom: 12px; }
   .landing-sub { font-size: 0.8125rem; letter-spacing: 0.14em; margin-top: 10px; }
-  .landing-body { grid-row: 2; padding-top: 18px; }
+  .landing-body { grid-row: 2; padding-top: 18px; padding-bottom: 16px; margin-bottom: 0; }
   .landing-lead { font-size: 1.0625rem; line-height: 1.45; margin-bottom: 14px; }
   .landing-body .btn { min-height: 46px; }
   .btn-row + .landing-nav ul { margin-top: 16px; }
   .landing-nav a { min-height: 44px; font-size: 1.25rem; }
-  .landing-legal { grid-row: 3; margin: 0; font-size: 0.8125rem; padding-block: 10px 12px; }
 }
 
 /* Inner page heads */
@@ -295,17 +288,14 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .offers-title { margin-bottom: 28px; }
 .year-group { margin-bottom: 40px; max-width: 1000px; }
 .year-group h3 { font-size: 1.875rem; letter-spacing: -0.01em; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-/* Firm logo wall: plain logos in even columns, no boxes. Every logo is shown in white so the wall reads as
-   one set on black. A firm without a logo file is set in type. */
+/* Firm logo wall: each firm's logo in its own colours. Most of these logos are black or navy and would vanish
+   on a black page, so each group's logos sit together on one white panel. A firm without a logo file is set in type. */
 .firm-group + .firm-group { margin-top: clamp(32px, 4vw, 56px); }
-.firm-group h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.15; letter-spacing: -0.005em; margin-bottom: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.firm-wall { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 56px); }
+.firm-group h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.15; letter-spacing: -0.005em; margin-bottom: 16px; }
+.firm-wall { list-style: none; padding: clamp(8px, 1.2vw, 14px) clamp(20px, 3vw, 40px); margin: 0; background: var(--white); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 56px); }
 .firm-tile { margin: 0; height: clamp(74px, 7.2vw, 96px); display: flex; align-items: center; justify-content: flex-start; }
-.firm-tile img { display: block; width: min(var(--w, 150px), 100%); height: auto; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: .92; }
-/* Two logos carry detail inside a filled shape. Flattened to white they would be a blank block, so these keep
-   their shading, turned to grey. */
-.firm-tile img[src*='rbc-capital-markets'], .firm-tile img[src*='td-securities'] { filter: grayscale(1) invert(1) brightness(1.9); opacity: 1; }
-.firm-name { font-family: var(--serif); font-weight: 400; color: var(--white); font-size: clamp(1.125rem, 1.8vw, 1.4375rem); line-height: 1.15; letter-spacing: 0; text-wrap: balance; }
+.firm-tile img { display: block; width: min(var(--w, 150px), 100%); height: auto; max-height: 100%; object-fit: contain; }
+.firm-name { font-family: var(--serif); font-weight: 400; color: var(--black); font-size: clamp(1.125rem, 1.8vw, 1.4375rem); line-height: 1.15; letter-spacing: 0; text-wrap: balance; }
 @media (max-width: 1000px) { .firm-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .firm-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Offers: one line per offer, set in columns so firm, group, type, name and year each line up. No dots, no rules between rows. */

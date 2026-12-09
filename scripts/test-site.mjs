@@ -20,8 +20,8 @@ const fail = (where, msg) => { failures++; console.error(`  FAIL [${where}] ${ms
 const ok = (cond, where, msg) => { checks++; if (!cond) fail(where, msg); };
 
 const BANNED = ['empower', 'unlock', 'elevate', 'journey', 'vibrant', 'passionate', 'delve', 'foster', 'comprehensive', 'cutting-edge', 'world-class'];
-// The home page's small print says the same with the short name (the full name is the h1 above it).
-const HOME_NOTICE = 'RBI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
+// The small print that used to sit at the foot of the home page (and of every footer). It was removed on purpose.
+const GONE_NOTICE = /Nothing on this site is investment advice|is an official student club of the Ross School of Business/;
 const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Ross Banking Initiative in 2026.';
 // Wording that was removed on purpose. It must not come back on any page.
 const REMOVED_TEXT = ['Who has spoken at RBI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
@@ -141,8 +141,8 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     for (const r of refs) { const res = resolves(r, rel); ok(res === true, w, `broken reference ${r}: ${res}`); }
     // text rules
     const text = visibleText(html);
-    if (isHome) ok(text.includes(HOME_NOTICE), w, 'home small print missing');
-    else {
+    ok(!GONE_NOTICE.test(text) && !/landing-legal/.test(html), w, 'the removed small print is back on this page');
+    if (!isHome) {
       ok(text.includes(HISTORY), w, 'footer history line missing');
     }
     // The club is a banking club now. Outside the one history line, the old sustainability wording must not return.
@@ -172,14 +172,17 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   // Nav rules. Inner pages have the site header; the home page has its own landing navigation instead.
   const SECTIONS = ['Who We Are', 'Placements', 'Leadership', 'Recruitment'];
   const SECTION_PATHS = ['who-we-are/', 'placements/', 'leadership/', 'recruitment/'];
+  // The tabs: the four sections, then Member Sign-In. The same list is the header menu and the home page's links.
+  const TABS = [...SECTIONS, 'Member Sign-In'];
+  const TAB_PATHS = [...SECTION_PATHS, 'members/'];
   const home = htmlOf.get(join(dir, 'index.html'));
   for (const [p, html] of htmlOf) {
     if (pathOfFile(p) === '/') continue;
     const n = /<nav class="nav"[\s\S]*?<\/nav>/.exec(html);
     const l = n ? [...n[0].matchAll(/<li><a [^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m[1]).join('|') : '';
-    ok(l === SECTIONS.join('|'), `${name}:nav`, `${pathOfFile(p)} nav is "${l}"`);
-    // Member sign-in is a quiet text link. The one dark button is Apply while a cycle is open or dated, else Contact when the form is ready, else none.
-    ok(new RegExp(`<a class="nav-signin" href="${base}members/"[^>]*>Member sign-in</a>`).test(html), `${name}:nav`, `${pathOfFile(p)} needs the Member sign-in text link`);
+    ok(l === TABS.join('|'), `${name}:nav`, `${pathOfFile(p)} nav is "${l}"`);
+    // Member Sign-In is a tab like the others, not a separate link. The one button is Apply while a cycle is open or dated, else Contact when the form is ready, else none.
+    ok(!/nav-signin/.test(html) && new RegExp(`<li><a href="${base}members/"[^>]*>Member Sign-In</a></li>`).test(n ? n[0] : ''), `${name}:nav`, `${pathOfFile(p)} needs Member Sign-In as the last tab`);
     const cta = [...html.matchAll(/<a class="btn btn-dark btn-sm nav-cta" href="([^"]*)">([^<]*)<\/a>/g)].map((m) => `${m[2]}>${m[1]}`);
     const wantCta = APPLY_OFFERED ? [`Apply>${base}recruitment/`] : contact ? [`Contact>${base}contact/`] : [];
     ok(cta.join('|') === wantCta.join('|'), `${name}:nav`, `${pathOfFile(p)} header button is "${cta.join(', ')}", expected "${wantCta.join(', ')}"`);
@@ -208,14 +211,12 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const landingNav = /<nav class="landing-nav"[\s\S]*?<\/nav>/.exec(home);
   ok(!!landingNav, name, 'home landing navigation missing');
   const landingLinks = landingNav ? [...landingNav[0].matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: decode(m[1]), label: visibleText(m[2]) })) : [];
-  ok(landingLinks.map((l) => l.label).join('|') === SECTIONS.join('|'), name, `landing nav must list ${SECTIONS.join(', ')} in order (got ${landingLinks.map((l) => l.label).join(', ')})`);
-  ok(landingLinks.every((l, i) => l.href === base + SECTION_PATHS[i]), name, 'landing nav links point at the wrong pages');
-  ok(homeText.includes(HOME_NOTICE), name, 'home small print needs the official-Ross-club and not-advice sentences');
+  ok(landingLinks.map((l) => l.label).join('|') === TABS.join('|'), name, `landing nav must list ${TABS.join(', ')} in order (got ${landingLinks.map((l) => l.label).join(', ')})`);
+  ok(landingLinks.every((l, i) => l.href === base + TAB_PATHS[i]), name, 'landing nav links point at the wrong pages');
   ok(!/class="hl"|class="[^"]*\bhl\b/.test(home), name, 'the name on the home page must be plain text (no .hl span)');
   ok(/<title>Ross Banking Initiative \| University of Michigan<\/title>/.test(home), name, 'home title');
-  // Member sign-in is the one link in the small print, at its end. It is never a button on the home page.
-  ok(new RegExp(`<p class="landing-legal">[^<]*<a [^>]*href="${base}members/"[^>]*>Member sign-in</a></p>`).test(home), name, 'home small print must end with the Member sign-in link and hold no other link');
-  ok(count(home, 'Member sign-in') === 1, name, 'Member sign-in must appear once on the home page');
+  // The home page has no small print. Member Sign-In is the last tab and appears once. It is never a button.
+  ok(count(home, 'Member Sign-In') === 1 && count(home, 'Member sign-in') === 0, name, 'Member Sign-In must appear once on the home page, as the last tab');
   // Buttons: Apply only while a cycle is open or dated; Contact us only when the form is ready; with neither, no button row.
   const btnLabels = [...home.matchAll(/<a class="btn [^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
   const wantBtns = [...(APPLY_OFFERED ? ['Apply'] : []), ...(contact ? ['Contact us'] : [])];
@@ -479,16 +480,16 @@ async function fitCheck(dir, label) {
       if (!scrollOk) ok(m.sh <= m.ih, where, `home page scrolls (${m.sh} > ${m.ih})`);
       else {
         // Scrolling is allowed; check that every piece is reachable and inside the window sideways.
-        // Member sign-in is the last thing on the page.
-        const last = page.locator('.landing-legal a', { hasText: 'Member sign-in' });
+        // Member Sign-In, the last tab, is the last thing on the page.
+        const last = page.locator('.landing-nav a', { hasText: 'Member Sign-In' });
         await last.scrollIntoViewIfNeeded();
         const r = await page.evaluate(() => {
           const box = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
-          const link = [...document.querySelectorAll('.landing-legal a')].find((a) => a.textContent.trim() === 'Member sign-in');
-          const parts = [...document.querySelectorAll('.landing h1, .landing-nav a, .landing-legal, .landing .btn')].map(box);
+          const link = [...document.querySelectorAll('.landing-nav a')].find((a) => a.textContent.trim() === 'Member Sign-In');
+          const parts = [...document.querySelectorAll('.landing h1, .landing-nav a, .landing .btn')].map(box);
           return { link: box(link), sideways: parts.every((b) => b.l >= -0.5 && b.r <= window.innerWidth + 0.5), ih: window.innerHeight };
         });
-        ok(r.link.t >= 0 && r.link.b <= r.ih + 1, where, 'the Member sign-in link cannot be scrolled into view');
+        ok(r.link.t >= 0 && r.link.b <= r.ih + 1, where, 'the Member Sign-In tab cannot be scrolled into view');
         ok(r.sideways, where, 'something on the home page is cut off at the side');
       }
       await ctx.close();
