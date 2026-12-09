@@ -10,8 +10,10 @@ export const club = {
   searchVisible: true,
   // Google Search Console ownership tag (the "content" value of the meta tag Google hands out). It is
   // printed in the home page's <head>. Keep it: removing it un-verifies the site in Search Console.
+  // This value belongs to the property https://rossbankinginitiative.com/ (added 2026-12-09). The property for
+  // the old address had its own value, which stopped mattering once that address began forwarding here.
   // Empty leaves the tag out.
-  googleSiteVerification: 'cKAKazvFgFBnHhqwWzVIpT7Jps6wVIvJEFaE3PDAk44',
+  googleSiteVerification: 'zkMX8aFmCq5H2BWDqHZIu4znRY_Kd8Q8U57yZd8irDs',
   // Full club name, as written in titles and the footer.
   name: 'Ross Banking Initiative',
   // Short form. Used only after the full name has appeared on a page.
