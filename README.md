@@ -1,9 +1,9 @@
-# Michigan Sustainable Investments website
+# Ross Banking Initiative website
 
 A fast, static website for the club, plus a members area where students write their own profiles and the board approves them. The public Leadership and Placements pages are rebuilt automatically from approved profiles.
 
 ## Change club facts
-Open `src/data/club.ts`. Every fact (founding year, dues, speaker firms, contact email, social links, application dates) lives there, with a short comment on each line. Save, and every page updates. An empty value hides the related part of the page.
+Open `src/data/club.ts`. Every fact (founding year, former names, dues, contact email, social links, application dates) lives there, with a short comment on each line. Save, and every page updates. An empty value hides the related part of the page.
 
 To open applications, set `state` to `'open'`, fill `closes` (as `YYYY-MM-DD`) and `applyUrl`. For a future cycle use `'scheduled'` and `opens`.
 
@@ -40,7 +40,7 @@ Going live: see `docs/SETUP.md`. Before launch: `docs/PRELAUNCH.md`.
 
 The site started hidden from search engines so the board could check it on a real address first. It was made findable on 2026-11-30: `searchVisible` is `true` in `src/data/club.ts`. Set it back to `false` to hide the site from search again. The members area is hidden from search either way.
 
-The site is registered in Google Search Console (property `https://michigansustainableinvestments.com/`, added 2026-11-30 under the site maintainer's U-M Google account). Ownership is proved by the `google-site-verification` tag in the home page's `<head>`; its value is `googleSiteVerification` in `src/data/club.ts`. Do not remove it. A later board can be added as an owner in Search Console under Settings > Users and permissions, or can verify with a tag of its own.
+The site is registered in Google Search Console (property `https://michigansustainableinvestments.com/`, the site's address until December 2026, added 2026-11-30 under the site maintainer's U-M Google account). Ownership is proved by the `google-site-verification` tag in the home page's `<head>`; its value is `googleSiteVerification` in `src/data/club.ts`. Do not remove it. A later board can be added as an owner in Search Console under Settings > Users and permissions, or can verify with a tag of its own.
 
 ## Typefaces
 

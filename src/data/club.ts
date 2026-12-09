@@ -13,27 +13,26 @@ export const club = {
   // Empty leaves the tag out.
   googleSiteVerification: 'cKAKazvFgFBnHhqwWzVIpT7Jps6wVIvJEFaE3PDAk44',
   // Full club name, as written in titles and the footer.
-  name: 'Michigan Sustainable Investments',
+  name: 'Ross Banking Initiative',
   // Short form. Used only after the full name has appeared on a page.
-  shortName: 'MSI',
+  shortName: 'RBI',
   // One-line description shown in the footer-style summaries and llms.txt.
-  descriptor: 'The sustainable investing club at the University of Michigan.',
+  descriptor: 'A student club at the Ross School of Business that prepares University of Michigan students for careers in banking and finance.',
   // The university's name. The club is an official student club of the Ross School of Business. The site uses no University logo.
   university: 'University of Michigan',
   // Where the club is. Not shown on the pages; it goes into the machine-readable facts that search engines read.
   location: { city: 'Ann Arbor', region: 'MI', country: 'US' },
   // Year the club was founded.
   founded: 2019,
-  // Name the club was founded under (used in the footer, Program and Join pages).
+  // Name the club was founded under (used in the footer and the facts file).
   formerName: 'Michigan Impact Investing Symposium',
+  // The name it carried next, and the year it took that name.
+  previousName: 'Michigan Sustainable Investments',
+  previousRenamedYear: 2024,
   // Year the club took its current name.
-  renamedYear: 2024,
+  renamedYear: 2026,
   // Dues, written as it should read on the page. Empty hides the dues row and the dues question.
   dues: '$25 per semester',
-  // Symposium count and the first year it was held. Pages and the facts file say "since {firstYear}".
-  symposium: { count: 5, firstYear: 2019 },
-  // Firms that have sent symposium speakers (plain text, no logos). Empty list hides the speaker sentence.
-  speakerFirms: ['Goldman Sachs', 'Pfizer', 'Orrick', 'Impact Engine', 'Total Impact Capital'],
   // Public contact address of the VP of External. Empty hides it.
   contactEmail: '',
   // Social links. Each one appears in the footer only when it has a value (use the full https:// address).

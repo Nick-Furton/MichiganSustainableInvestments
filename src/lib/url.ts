@@ -8,6 +8,6 @@ export function url(path = ''): string {
 
 // Full address (for canonical links, Open Graph and structured data).
 export function abs(path = ''): string {
-  const site = (import.meta.env.SITE || 'https://michigansustainableinvestments.com').replace(/\/+$/, '');
+  const site = (import.meta.env.SITE || 'https://rossbankinginitiative.com').replace(/\/+$/, '');
   return site + url(path);
 }

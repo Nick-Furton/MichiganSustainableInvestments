@@ -1,6 +1,6 @@
-// Firms where MSI alumni have worked, shown on the Placements page as a logo wall. No names are published.
+// Firms where RBI alumni have worked, shown on the Placements page as a logo wall. No names are published.
 // Every firm here is backed by at least one named person in the board's private placements record, which is
-// kept outside this public repo (checked December 2026). The rule: someone from MSI works or worked there
+// kept outside this public repo (checked December 2026). The rule: someone from RBI works or worked there
 // full-time, found with medium confidence or better. Internships are recorded but do not add a firm.
 // Add or remove a firm only on the board's say-so, and add the person to the private record first.
 // `logo` is a file in public/firms/; a firm without one is set in type.

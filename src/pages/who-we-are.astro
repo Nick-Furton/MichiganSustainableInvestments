@@ -1,33 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { club, numberWord, listAnd } from '../data/club';
 const crumbs = [{ name: 'Who We Are', path: 'who-we-are/' }];
-const sym = club.symposium;
-// Each fact is said once. The club's former name and the year it was renamed are in the footer.
+// Each fact is said once. The club's name history is in the footer. The wording follows the club's constitution.
 ---
 <Base
   path="who-we-are/"
   crumbs={crumbs}
-  title="Who We Are | Michigan Sustainable Investments"
-  description="Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. What the club does and how its program works."
+  title="Who We Are | Ross Banking Initiative"
+  description="Ross Banking Initiative (RBI) is a student-run club at the University of Michigan's Ross School of Business. What the club does and how its Analyst Program works."
 >
-  <PageHead title="Who we are" lead="Michigan Sustainable Investments (MSI) is the sustainable investing club at the University of Michigan. It was founded in 2019 and is run entirely by students." />
+  <PageHead title="Who we are" lead="Ross Banking Initiative (RBI) prepares University of Michigan students for careers in banking and finance. It was founded in 2019 and is run entirely by students." />
   <section class="section-tight">
     <div class="wrap prose">
       <h2>What we do</h2>
-      <p>MSI teaches undergraduates how capital is allocated when return and impact both count. Members study public equities, green bonds, venture capital, microfinance and clean-energy finance. They hear directly from people who invest for a living.</p>
+      <p>RBI teaches the technical and professional skills that careers in banking and finance require. Members follow financial markets, hear from people who work in the industry and practise the material in projects. Prior finance experience is not required.</p>
       <h2>The program</h2>
-      <h3>Investing education</h3>
-      <p>Modules cover how investors evaluate a deal for financial return and for impact.</p>
-      <h3>Hands-on projects</h3>
-      <p>Members apply the material in team projects and present their work to the club.</p>
-      <h3>Professional development</h3>
-      <p>Sessions cover finance recruiting: building a résumé, networking and interviewing.</p>
-      <h3>Speakers and the Symposium</h3>
-      <p>
-        {`MSI has hosted ${numberWord(sym.count)} symposiums since ${sym.firstYear}, hosting investors and operators.`}{club.speakerFirms.length > 0 ? ` Speakers have come from ${listAnd(club.speakerFirms)}.` : ''}
-      </p>
+      <div class="program">
+        <div>
+          <h3>Analyst Program</h3>
+          <p>Analysts attend weekly education sessions. The curriculum covers accounting, valuation, financial modeling, transaction analysis, market analysis and recruiting preparation.</p>
+        </div>
+        <div>
+          <h3>Desks and projects</h3>
+          <p>Analysts work in desks, each focused on an area such as markets, industry coverage or transactions. Each desk completes projects during the semester and presents them to the club.</p>
+        </div>
+        <div>
+          <h3>Speaker series</h3>
+          <p>Professionals from investment banking, sales and trading, private equity and asset management speak at general meetings and take questions from members.</p>
+        </div>
+        <div>
+          <h3>Professional development</h3>
+          <p>Sessions cover finance recruiting: building a résumé, networking and interviewing.</p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>

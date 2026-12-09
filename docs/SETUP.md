@@ -4,7 +4,7 @@ Allow an afternoon. Nothing here needs coding, only copy and paste.
 
 **Important:** the University of Michigan may restrict outside apps that use "Sign in with Google" for @umich.edu accounts. We have not confirmed its policy. Before you rely on the members area, test the whole sign-in with a real student account (not a personal Gmail). If it is blocked, the public site still works; only the members area is affected.
 
-1. **Buy the domain.** Buy `michigansustainableinvestments.com` (or your choice) from any registrar. Keep the login in the club's shared password manager.
+1. **Buy the domain.** Buy `rossbankinginitiative.com` (or your choice) from any registrar. Keep the login in the club's shared password manager.
 2. **Create the GitHub repository and turn on Pages.**
    1. Create a new empty repository on GitHub under the club's account and push this folder to it (branch `main`).
    2. Settings > Pages > Source: choose **GitHub Actions**. The ready-made workflow is `.github/workflows/deploy.yml`.

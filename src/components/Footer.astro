@@ -1,35 +1,11 @@
 ---
-import Logo from './Logo.astro';
-import { url } from '../lib/url';
-import { getNav } from '../lib/nav';
+// The foot of every inner page is one line: the club's name history. Its first sentence starts at the left
+// margin and its second ends at the right margin, so the line runs margin to margin. It is there mainly so that search
+// engines and AI assistants that knew the club under an older name can connect the three names.
 import { club } from '../data/club';
-import { contactReady } from '../lib/contact';
-const nav = await getNav();
-const links = [...nav, ...(contactReady() ? [{ label: 'Contact', path: 'contact/' }] : []), { label: 'Member sign-in', path: 'members/' }];
-const socials = [
-  { label: 'LinkedIn', href: club.social.linkedin },
-  { label: 'Instagram', href: club.social.instagram },
-  { label: 'X', href: club.social.x },
-].filter((s) => s.href);
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-top">
-      <Logo light />
-      <nav aria-label="Footer">
-        <ul class="footer-nav">
-          {links.map((l) => <li><a href={url(l.path)}>{l.label}</a></li>)}
-        </ul>
-      </nav>
-      {socials.length > 0 && (
-        <ul class="socials">
-          {socials.map((s) => <li><a href={s.href} rel="noopener me">{s.label}</a></li>)}
-        </ul>
-      )}
-    </div>
-    <div class="footer-bottom">
-      <p>Michigan Sustainable Investments is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.</p>
-      <p>{`Founded in ${club.founded} as the ${club.formerName}. Renamed ${club.name} in ${club.renamedYear}.`}</p>
-    </div>
+    <p class="footer-history"><span>{`Founded in ${club.founded} as the ${club.formerName}.`}</span> <span>{`Renamed ${club.previousName} in ${club.previousRenamedYear} and ${club.name} in ${club.renamedYear}.`}</span></p>
   </div>
 </footer>

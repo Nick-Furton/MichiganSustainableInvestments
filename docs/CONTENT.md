@@ -1,4 +1,6 @@
-# MSI website — content spec
+# RBI website: content spec
+
+In December 2026 the club was renamed from Michigan Sustainable Investments (MSI) to Ross Banking Initiative (RBI), and the site was restyled and reworded for a banking club. This document was updated for that change on 2026-12-09.
 
 Wording below is final. The lines that were drafted from the club's public description were confirmed on
 2026-11-30, before the site was made findable in search (they are listed in `docs/PRELAUNCH.md`).
@@ -10,41 +12,42 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 - No invented numbers, placements, rankings or superlatives. If a fact is unknown, leave the element out.
 - Never use: empower, unlock, elevate, journey, vibrant, passionate, delve, foster, comprehensive, cutting-edge,
   world-class, "not just X but Y". No exclamation marks.
-- Always "Michigan Sustainable Investments (MSI)" on first mention per page; never "MSI" alone in a title tag.
+- Always "Ross Banking Initiative (RBI)" on first mention per page; never "RBI" alone in a title tag.
 - The University is named only after the club name ("… at the University of Michigan"). No Block M, no U-M logo.
 
 ## Global
 
-- Site name: `Michigan Sustainable Investments`
-- Descriptor: `The sustainable investing club at the University of Michigan.`
+- Site name: `Ross Banking Initiative`
+- Descriptor: `A student club at the Ross School of Business that prepares University of Michigan students for careers in banking and finance.`
 - Header (every page except the home page): the logo (links home), the four section links `Who We Are` · `Placements` · `Leadership` · `Recruitment`, a quiet text link `Member sign-in` (→ /members/), and at most one dark button. The button is `Apply` (→ /recruitment/) while applications are open or scheduled (`applyOffered()` in `src/data/club.ts`); otherwise `Contact` (→ /contact/) when the contact form is switched on; otherwise there is no button. No breadcrumb trail is shown on any page (the BreadcrumbList structured data stays in the page source).
-- Footer notice (every page except the home page): `Michigan Sustainable Investments is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` This one sentence states the club's standing for the whole site. MSI is an official Ross club; never write that it is not an official unit of the University (the tests keep that wording out).
-- Footer history line: `Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024.` **The club's history lives here, and in the Organization data for search engines. Pages do not repeat it.**
-- Footer links (every page except the home page), in this order: `Who We Are`, `Placements`, `Leadership`, `Recruitment`, `Contact` (only when the contact form is switched on), `Member sign-in`.
+- Footer (every page except the home page): one line and nothing else, small, in a faint grey, running from the left margin to the right margin: `Founded in 2019 as the Michigan Impact Investing Symposium.` at the left and `Renamed Michigan Sustainable Investments in 2024 and Ross Banking Initiative in 2026.` at the right. It is there mainly so search engines and AI assistants can connect the club's three names. No logo, no links, no other sentence. **The club's history lives here, and in the Organization data for search engines. Pages do not repeat it.** The sentence that the club is an official student club of the Ross School of Business is in the home page's small print and in `llms.txt`; never write that the club is not an official unit of the University (the tests keep that wording out).
+- The old sustainability wording (sustainable investing, impact, green bonds, ESG, climate, the Symposium) must not appear on any page outside that one history line. The test suite checks this on every page.
+- The footer has no links. Every link it used to hold is in the header.
 - There is no Privacy page. It was removed on purpose in November 2026, along with every link to it. The test suite checks that the page and its links stay out.
-- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the club's standing at Ross, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at MSI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
-- Placeholder photo: only the home page has one (`src/assets/placeholder/presenting-hero.jpg`). Alt text: `A presenter in a dark suit points to a slide while an audience looks on.` (No caption. Never describe the people as MSI members.)
+- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the club's standing at Ross, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at RBI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
+- Placeholder photo: only the home page has one (`src/assets/placeholder/presenting-hero.jpg`). Alt text: `A presenter in a dark suit points to a slide while an audience looks on.` (No caption. Never describe the people as RBI members.)
 
 
 ## Look
 
-- Headings and people's names are set in a serif (Source Serif 4). Everything else is Inter. Both typefaces are part of the site's own files; nothing is loaded from another company's servers.
-- Corners are nearly square (buttons, cards, form fields). No hand-drawn underlines, no decorative dashes, no boxes around logos.
-- Yellow (maize) is an accent only: the leaf in the logo, the bar on the application status box, the line under a menu item on hover.
-- Pages are kept tight: sections sit close together and the page is at most 1200px wide, so there are no large empty areas. Do not add a disclaimer under the logo wall; the footer notice is the only one.
+- Four typefaces, each with one job. The logo's wordmark is Cinzel (as in the brand kit). Headings and people's names are DM Serif Display. Reading text is Times New Roman, which every computer already has. Menus, buttons, labels and forms are Inter. Cinzel, DM Serif Display and Inter are part of the site's own files; nothing is loaded from another company's servers.
+- Corners are square (buttons, form fields). No boxes or cards around content, no coloured stripes down the side of a block, no hand-drawn underlines, no boxes around logos. Section labels and menu items are small spaced capitals.
+- Colours: black background, white text, and the two brand colours from the logo, brass `#B8935A` and oxblood `#5A1619`. Brass marks actions, links, labels and the current page. Oxblood is too dark to read as type on black, so it is used only as a fill behind white type (hover states, text selection, the preview bar). Every grey is white at a lower opacity. Photos are shown in full colour. Firm logos on Placements are shown in white.
+- Logo: the "horned bank" mark from the brand kit (a bank front with bull horns), with the name beside it in Cinzel on three lines. Source files: `src/components/Mark.astro`, `public/favicon.svg`, `scripts/brand/horned-bank-on-dark.svg`. Run `node scripts/make-assets.mjs` after changing them.
+- Sections on a page stand well apart (48 to 88px); headings sit close to what they introduce; text lines are capped near 70 characters; the page is at most 1200px wide. Do not add a disclaimer under the logo wall.
 
 ## Home (`/`)
 
 The home page is a one-screen landing page. It has no site header and no site footer, and it is built to fit the window without scrolling.
 
-- Title: `Michigan Sustainable Investments | University of Michigan`
-- Description: `Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. Founded in 2019. General membership is open.`
+- Title: `Ross Banking Initiative | University of Michigan`
+- Description: `Ross Banking Initiative (RBI) is a student-run club at the Ross School of Business, University of Michigan. Members prepare for careers in banking and finance.`
 - Photo: placeholder `presenting-hero.jpg` (`src/assets/placeholder/presenting-hero.jpg`), on the left on a wide screen. On a narrow screen it becomes a band across the top with the name on it. Alt text is the placeholder alt text under Global.
-- H1: `Michigan Sustainable Investments`, plain text (no underline or highlight), with the club mark and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
-- Lead: `Welcome to MSI, Michigan's sustainable investing club. Members prepare for careers in investment banking, private equity and asset management.`
+- H1: `Ross Banking Initiative`, plain text (no underline or highlight), with the logo mark above it and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
+- Lead: `Welcome to RBI. Members prepare for careers in investment banking, private equity and asset management.`
 - Buttons, only for visitors: `Apply` (→ /recruitment/) while applications are open or scheduled; `Contact us` (→ /contact/) when the contact form is switched on. `Contact us` is dark when it is the only button and outline when `Apply` is also shown. With neither, there is no button row at all.
 - Section links, in this order: `Who We Are` · `Placements` · `Leadership` · `Recruitment`.
-- Small print: `MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` Then always `Member sign-in` (a link to /members/), the only link in the small print.
+- Small print: `RBI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.` Then always `Member sign-in` (a link to /members/), the only link in the small print.
 - No member counts, no members' school names (Ross is named twice, in the line under the club name and in the small print), no section blocks. Everything else lives on the section pages.
 
 **The fit-on-one-screen rule.** The page must not scroll, up or sideways, at these window sizes (width x height). The test suite checks every one in a real browser, on the normal build and on a build with the contact form on:
@@ -57,44 +60,44 @@ At 320x568 and 844x390 the page may scroll, but nothing may be cut off and the M
 
 Absorbs the old Program page.
 
-- Title: `Who We Are | Michigan Sustainable Investments`
-- Description: `Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. What the club does and how its program works.`
+- Title: `Who We Are | Ross Banking Initiative`
+- Description: `Ross Banking Initiative (RBI) is a student-run club at the University of Michigan's Ross School of Business. What the club does and how its Analyst Program works.`
 - H1: `Who we are`
-- Lead: `Michigan Sustainable Investments (MSI) is the sustainable investing club at the University of Michigan. It was founded in 2019 and is run entirely by students.`
-- H2 `What we do` — `MSI teaches undergraduates how capital is allocated when return and impact both count. Members study public equities, green bonds, venture capital, microfinance and clean-energy finance. They hear directly from people who invest for a living.`
+- Lead: `Ross Banking Initiative (RBI) prepares University of Michigan students for careers in banking and finance. It was founded in 2019 and is run entirely by students.`
+- H2 `What we do`: `RBI teaches the technical and professional skills that careers in banking and finance require. Members follow financial markets, hear from people who work in the industry and practise the material in projects. Prior finance experience is not required.`
 - H2 `The program`, then four H3 blocks:
-  - `Investing education` — `Modules cover how investors evaluate a deal for financial return and for impact.` (One sentence. The list of instruments is stated once, under `What we do`.)
-  - `Hands-on projects` — `Members apply the material in team projects and present their work to the club.`
-  - `Professional development` — `Sessions cover finance recruiting: building a résumé, networking and interviewing.`
-  - `Speakers and the Symposium` — `MSI has hosted five symposiums since 2019, hosting investors and operators. Speakers have come from Goldman Sachs, Pfizer, Orrick, Impact Engine and Total Impact Capital.` The count, the first year and the firms come from `src/data/club.ts`. The speaker firms appear here and nowhere else on the page. Naming a firm is not an endorsement claim.
-- No photo, no `Who has spoken at MSI` section and no `Sustainable finance is a way into banking` block.
+  - `Analyst Program`: `Analysts attend weekly education sessions. The curriculum covers accounting, valuation, financial modeling, transaction analysis, market analysis and recruiting preparation.`
+  - `Desks and projects`: `Analysts work in desks, each focused on an area such as markets, industry coverage or transactions. Each desk completes projects during the semester and presents them to the club.`
+  - `Speaker series`: `Professionals from investment banking, sales and trading, private equity and asset management speak at general meetings and take questions from members.`
+  - `Professional development`: `Sessions cover finance recruiting: building a résumé, networking and interviewing.`
+- The four blocks sit two across (one across on a phone). The wording follows the club's constitution. No photo.
 
 
 ## Placements (`/placements/`)
 
 - Always in the nav and footer, always indexable and in the sitemap.
-- Title: `Placements | Michigan Sustainable Investments`
-- Description: `Firms where alumni of Michigan Sustainable Investments (MSI) have worked, in investment banking, private equity, asset management and consulting.`
+- Title: `Placements | Ross Banking Initiative`
+- Description: `Firms where alumni of Ross Banking Initiative (RBI) have worked, in investment banking, private equity, asset management and consulting.`
 - H1: `Placements`
-- Intro line: `MSI alumni have gone on to work at these firms.`
+- Intro line: `RBI alumni have gone on to work at these firms.`
 - Logo wall: four groups, each with an H2 (a thin rule under it), in this order: `Investment banks` · `Private equity and credit` · `Asset management` · `Consulting`. Each firm is one logo in a column list (28 in all as of December 2026), with no border or box. The logo's alt text is the firm's name. No member names appear in the wall.
 - **Where to edit the list:** `src/data/firms.ts` lists the groups, the firms and each firm's logo file. Logo files are in `public/firms/`; `public/firms/SOURCES.txt` records where each one came from. To add a firm, add its logo file, then add a line to `src/data/firms.ts`. A firm with no logo file is shown as its name in type. Add or remove a firm only on the board's say-so. The page reads each logo's size when the site is built.
-- **Who is behind each firm:** every firm must be backed by at least one named person from MSI in the board's private placements record. That record names people, so it is kept outside this repo (the repo is public). The rule: the person works or worked at the firm full-time, found with medium confidence or better. Internships are recorded there but do not add a firm. Add the person to the record before adding the firm here.
+- **Who is behind each firm:** every firm must be backed by at least one named person from RBI in the board's private placements record. That record names people, so it is kept outside this repo (the repo is public). The rule: the person works or worked at the firm full-time, found with medium confidence or better. Internships are recorded there but do not add a firm. Add the person to the record before adding the firm here.
 - H2 `Offers by year` (only when members have reported offers that the board approved): H3 year headings, newest first. Each row, plain text: firm · group or team · `Internship` or `Full-time` · member name (only if that member consented to show it) · class year. Footnote: `Updated {Month YYYY}.` When there are no offers, this section is not on the page.
-- H2 `Careers members prepare for` — one paragraph, no list, no `#careers` anchor: `Banks, asset managers and funds now staff teams built around the energy transition: renewables and power groups in investment banking, green bond desks, ESG research, and impact and climate funds. MSI members study the instruments those teams use.`
+- H2 `Careers members prepare for`: one paragraph, no list, no `#careers` anchor: `Members recruit for investment banking, sales and trading, private equity and asset management. The Analyst Program covers the accounting, valuation and financial modeling that those interviews test.`
 
 ## Leadership (`/leadership/`)
 
-- Title: `Leadership | Michigan Sustainable Investments`
-- Description: `The executive board of Michigan Sustainable Investments (MSI) at the University of Michigan: the students who run the club, with their roles and class years.`
+- Title: `Leadership | Ross Banking Initiative`
+- Description: `The executive board of Ross Banking Initiative (RBI) at the University of Michigan: the students who run the club, with their roles and class years.`
 - H1: `Leadership`
 - No lead sentence and no `Executive board` heading. Approved profiles that have a board title come first, one card per person, with the person's name as an H2 (so the headings run H1 then H2, with no skipped level). Cards: headshot, name, **the person's own board title**, class year, major, LinkedIn link. Every card carries its own title, so two co-presidents each show `Co-President`. **Do not replace the titles on the cards with a shared label above a group** (tried in November 2026; the club prefers a title on each card). People who share a title are kept next to each other, wherever each was placed in the order; the pair sits where its first holder sits. Titles that differ only in capitals or spacing count as the same. Then H2 `Members`: approved profiles without a title, only when there are any. Board titles and order are set by an administrator, never by the member. `llms.txt` lists the board one line per title (`- Title: Name, Name`).
 - Empty state (no approved profiles): `Board profiles are being added. Members can sign in to add theirs.` + link `Member sign-in →`. While empty the page is `noindex` and out of the sitemap.
 
 ## Recruitment (`/recruitment/`)
 
-- Title: `Recruitment | Michigan Sustainable Investments`
-- Description: `How to join Michigan Sustainable Investments (MSI) at the University of Michigan. General membership is open. Analyst positions are by application.`
+- Title: `Recruitment | Ross Banking Initiative`
+- Description: `How to join Ross Banking Initiative (RBI) at the University of Michigan. General membership is open. Analyst positions are by application.`
 - H1: `Recruitment`
 - Lead: `General membership is open. Analyst positions are by application.`
 - Under the lead, when `selectivity` is set in `club.ts`: `In {term}, {applied} students applied and {admitted} were admitted.` (hidden otherwise)
@@ -113,20 +116,20 @@ Absorbs the old Program page.
 
 The Contact page exists only when the contact form is switched on. The site checks this each time it is built: it asks the database whether `supabase/03_contact.sql` has been run. Until then there is no Contact page, no link to it, and the home page shows `Member sign-in` as its second button (see Home).
 
-- Title: `Contact | Michigan Sustainable Investments`
-- Description: `Contact Michigan Sustainable Investments (MSI), the sustainable investing club at the University of Michigan.`
+- Title: `Contact | Ross Banking Initiative`
+- Description: `Contact Ross Banking Initiative (RBI), the student banking and finance club at the University of Michigan's Ross School of Business.`
 - H1: `Contact`
-- Lead: `Send the MSI board a message.`
+- Lead: `Send the RBI board a message.`
 - Fields, in this order:
   - `Name` — required, up to 120 characters.
   - `Email` — required.
   - `Firm, school or organization` — optional, up to 160 characters.
-  - `What is this about?` — required. Choices: `Recruiting or meeting members` · `Speaking at MSI` · `Joining MSI` · `Something else`. None is chosen to start with.
+  - `What is this about?` — required. Choices: `Recruiting or meeting members` · `Speaking at RBI` · `Joining RBI` · `Something else`. None is chosen to start with.
   - `Message` — required, 10 to 4,000 characters. Hint: `10 to 4,000 characters.`
   - A hidden field that people never see, labelled `Leave this field empty`. Robots fill it in; a message that fills it is thrown away silently.
-- Button: `Send message`. Under it: `Your message goes to the MSI board.`
+- Button: `Send message`. Under it: `Your message goes to the RBI board.`
 - While sending, the button reads `Sending…` and cannot be pressed again.
-- On success the form is replaced by: `Your message has been sent to the MSI board.` and a link `Back to the home page`.
+- On success the form is replaced by: `Your message has been sent to the RBI board.` and a link `Back to the home page`.
 - Field messages: `Enter your name.` · `Enter a valid email address.` · `Choose what this is about.` · `Write at least 10 characters.` · `Keep the message to 4,000 characters or fewer.` · `Keep this to 160 characters or fewer.`
 - Limits, answered by the database: `You have sent three messages today. Try again tomorrow.` (one sender, three a day) · `The form is busy. Try again in an hour.` (twenty an hour for everyone, or 500 unhandled messages waiting).
 - Any other failure: `Your message was not sent. Check your connection and try again.` Whatever the person typed stays in the form.
@@ -146,7 +149,7 @@ The Contact page exists only when the contact form is switched on. The site chec
 
 - Home page only: a `google-site-verification` tag in the `<head>` (value `googleSiteVerification` in `src/data/club.ts`). It proves ownership of the site to Google Search Console. Do not remove it.
 - Every page: `og:locale` `en_US`; BreadcrumbList structured data on inner pages (no visible breadcrumbs).
-- Home page Organization data: name; `alternateName` as a list (`MSI` and the former name); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
+- Home page Organization data: name; `alternateName` as a list (`RBI` and the two former names); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
 - Leadership: Person data with an `image` when a headshot is published.
 - `llms.txt`: states the rename year, and has a `Leadership` list (name, title) when board members are published.
 - Sitemap: each entry has `lastmod`, the date of the newest git commit (left out when git is not available).

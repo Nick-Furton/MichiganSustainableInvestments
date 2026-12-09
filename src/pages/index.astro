@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
 import hero from '../assets/placeholder/presenting-hero.jpg';
 import { url } from '../lib/url';
 import { getNav } from '../lib/nav';
@@ -21,8 +22,8 @@ const photoAlt = 'A presenter in a dark suit points to a slide while an audience
   path=""
   bare
   bodyClass="landing-page"
-  title="Michigan Sustainable Investments | University of Michigan"
-  description="Michigan Sustainable Investments (MSI) is the student-run sustainable investing club at the University of Michigan. Founded in 2019. General membership is open."
+  title="Ross Banking Initiative | University of Michigan"
+  description="Ross Banking Initiative (RBI) is a student-run club at the Ross School of Business, University of Michigan. Members prepare for careers in banking and finance."
 >
   <div class="landing">
     <figure class="landing-photo">
@@ -30,15 +31,12 @@ const photoAlt = 'A presenter in a dark suit points to a slide while an audience
     </figure>
     <div class="landing-panel">
       <div class="landing-brand">
-        <svg class="landing-mark" viewBox="2 0 62 58" width="64" height="60" aria-hidden="true" focusable="false">
-          <path d="M8 52 L22 22 L33 40 L46 14 L56 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M46 13 C46 5 52 1 61 1 C61 10 55 13 46 13 Z" fill="#ffcb05" />
-        </svg>
-        <h1>Michigan Sustainable Investments</h1>
+        <Mark class="landing-mark" />
+        <h1>Ross Banking Initiative</h1>
         <p class="landing-sub">at the Ross School of Business<br />University of Michigan</p>
       </div>
       <div class="landing-body">
-        <p class="landing-lead">Welcome to MSI, Michigan's sustainable investing club. Members prepare for careers in investment banking, private equity and asset management.</p>
+        <p class="landing-lead">Welcome to RBI. Members prepare for careers in investment banking, private equity and asset management.</p>
         {(apply || contact) && (
           <div class="btn-row">
             {apply && <a class="btn btn-dark" href={url('recruitment/')}>Apply</a>}
@@ -58,7 +56,7 @@ const photoAlt = 'A presenter in a dark suit points to a slide while an audience
           </ul>
         </nav>
       </div>
-      <p class="landing-legal">MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice. <a href={url('members/')}>Member sign-in</a></p>
+      <p class="landing-legal">RBI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice. <a href={url('members/')}>Member sign-in</a></p>
     </div>
   </div>
 </Base>

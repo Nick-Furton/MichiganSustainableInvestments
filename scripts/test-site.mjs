@@ -20,12 +20,11 @@ const fail = (where, msg) => { failures++; console.error(`  FAIL [${where}] ${ms
 const ok = (cond, where, msg) => { checks++; if (!cond) fail(where, msg); };
 
 const BANNED = ['empower', 'unlock', 'elevate', 'journey', 'vibrant', 'passionate', 'delve', 'foster', 'comprehensive', 'cutting-edge', 'world-class'];
-const DISCLAIMER = 'Michigan Sustainable Investments is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
 // The home page's small print says the same with the short name (the full name is the h1 above it).
-const HOME_NOTICE = 'MSI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
-const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024.';
+const HOME_NOTICE = 'RBI is an official student club of the Ross School of Business at the University of Michigan. Nothing on this site is investment advice.';
+const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Ross Banking Initiative in 2026.';
 // Wording that was removed on purpose. It must not come back on any page.
-const REMOVED_TEXT = ['Who has spoken at MSI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
+const REMOVED_TEXT = ['Who has spoken at RBI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
@@ -144,8 +143,12 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     const text = visibleText(html);
     if (isHome) ok(text.includes(HOME_NOTICE), w, 'home small print missing');
     else {
-      ok(text.includes(DISCLAIMER), w, 'footer disclaimer missing');
       ok(text.includes(HISTORY), w, 'footer history line missing');
+    }
+    // The club is a banking club now. Outside the one history line, the old sustainability wording must not return.
+    {
+      const rest = text.split(HISTORY).join(' ');
+      ok(!/sustainab|impact invest|green bond|\bESG\b|clean-energy|climate|microfinance|symposium/i.test(rest), w, 'old sustainability wording is back on this page');
     }
     ok(!/lorem|TODO|\[CONFIRM\]/i.test(text), w, 'placeholder text found');
     for (const gone of REMOVED_TEXT) ok(!text.includes(gone), w, `removed wording is back: "${gone}"`);
@@ -156,9 +159,9 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(!/not just[^.]*\bbut\b/i.test(text), w, 'banned "not just X but Y"');
     ok(!/!/.test(text), w, 'exclamation mark');
     ok(!MEMBER_COUNT.test(text + ' ' + desc), w, 'page states a member count');
-    if (rel !== '/404.html' && rel !== '/404/') ok(!/^MSI\b/.test(title), w, 'title starts with bare MSI');
+    if (rel !== '/404.html' && rel !== '/404/') ok(!/^RBI\b/.test(title), w, 'title starts with bare RBI');
     // sample data / banner
-    const banner = html.includes('Preview data — not real members');
+    const banner = html.includes('Preview data: not real members');
     ok(banner === sample, w, sample ? 'preview banner missing' : 'preview banner present in production build');
     if (!sample) ok(!/Sample (Member|Firm)/.test(html), w, 'sample data in production build');
     // members area
@@ -195,7 +198,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   // Home page: one screen, no header or footer, its own navigation.
   const homeText = visibleText(home);
   const homeH1s = [...home.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => visibleText(m[0]));
-  ok(homeH1s.length === 1 && homeH1s[0].includes('Michigan Sustainable Investments'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
+  ok(homeH1s.length === 1 && homeH1s[0].includes('Ross Banking Initiative'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
   // Search Console ownership tag: in the home page's head, and on no other page.
   const gsv = (/googleSiteVerification:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
   ok(!gsv || home.includes(`<meta name="google-site-verification" content="${gsv}">`), name, 'home needs the Search Console ownership tag from club.ts');
@@ -209,7 +212,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(landingLinks.every((l, i) => l.href === base + SECTION_PATHS[i]), name, 'landing nav links point at the wrong pages');
   ok(homeText.includes(HOME_NOTICE), name, 'home small print needs the official-Ross-club and not-advice sentences');
   ok(!/class="hl"|class="[^"]*\bhl\b/.test(home), name, 'the name on the home page must be plain text (no .hl span)');
-  ok(/<title>Michigan Sustainable Investments \| University of Michigan<\/title>/.test(home), name, 'home title');
+  ok(/<title>Ross Banking Initiative \| University of Michigan<\/title>/.test(home), name, 'home title');
   // Member sign-in is the one link in the small print, at its end. It is never a button on the home page.
   ok(new RegExp(`<p class="landing-legal">[^<]*<a [^>]*href="${base}members/"[^>]*>Member sign-in</a></p>`).test(home), name, 'home small print must end with the Member sign-in link and hold no other link');
   ok(count(home, 'Member sign-in') === 1, name, 'Member sign-in must appear once on the home page');
@@ -227,11 +230,10 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
 
   // Footer on an inner page.
   const foot = /<footer[\s\S]*?<\/footer>/.exec(htmlOf.get(join(dir, 'who-we-are/index.html')))[0];
-  const footLabels = [...foot.matchAll(/<li><a [^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m[1]);
-  const wantFoot = [...SECTIONS, ...(contact ? ['Contact'] : []), 'Member sign-in'];
-  const footText = visibleText(foot);
-  ok(footText.includes(DISCLAIMER) && footText.includes(HISTORY), name, 'footer sentences');
-  ok(footLabels.slice(0, wantFoot.length).join('|') === wantFoot.join('|') && footLabels.length === wantFoot.length, name, `footer links must be ${wantFoot.join(', ')} (got ${footLabels.join(', ')})`);
+  // The footer is the name-history line and nothing else: no links, no logo, no other sentence.
+  const footText = visibleText(foot).trim();
+  ok(footText === HISTORY, name, `the footer must hold only the history line (got "${footText}")`);
+  ok(!/<a[\s>]/.test(foot), name, 'the footer must hold no links');
 
   // Contact page: exists, is linked and is in the sitemap only when the form is ready.
   ok(existsSync(join(dir, 'contact', 'index.html')) === contact, name, contact ? '/contact/ must exist when the form is ready' : '/contact/ must not exist when the form is not ready');
@@ -239,23 +241,21 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(linksToContact === contact, name, contact ? 'nothing links to /contact/' : 'a page links to /contact/ although the form is not ready');
   if (contact) {
     const c = htmlOf.get(join(dir, 'contact/index.html'));
-    ok(/<h1[^>]*>Contact<\/h1>/.test(c) && visibleText(c).includes('Send the MSI board a message.'), name, 'contact page heading or lead');
-    ok(/<title>Contact \| Michigan Sustainable Investments<\/title>/.test(c), name, 'contact page title');
+    ok(/<h1[^>]*>Contact<\/h1>/.test(c) && visibleText(c).includes('Send the RBI board a message.'), name, 'contact page heading or lead');
+    ok(/<title>Contact \| Ross Banking Initiative<\/title>/.test(c), name, 'contact page title');
     ok(/<noscript>/.test(c) && /needs JavaScript/.test(c), name, 'contact page needs a noscript notice');
     ok(/name="trap"/.test(c) && /tabindex="-1"/.test(c) && /Leave this field empty/.test(c), name, 'contact page trap field');
     ok(/class="trap" aria-hidden="true"/.test(c), name, 'the trap field wrapper must be aria-hidden');
     ok(/<option value="" selected>/.test(c) && ['recruiting', 'speaking', 'joining', 'other'].every((v) => c.includes(`<option value="${v}">`)), name, 'contact topics');
-    ok(c.includes('>Your message goes to the MSI board.</p>'), name, 'contact page note under the Send button');
+    ok(c.includes('>Your message goes to the RBI board.</p>'), name, 'contact page note under the Send button');
   }
   const wwaHtml = htmlOf.get(join(dir, 'who-we-are/index.html'));
   const wwa = visibleText(wwaHtml);
-  ok(['What we do', 'The program', 'Investing education', 'Hands-on projects', 'Professional development', 'Speakers and the Symposium'].every((h) => wwa.includes(h)), name, 'who-we-are sections');
+  const PROGRAM = ['Analyst Program', 'Desks and projects', 'Speaker series', 'Professional development'];
+  ok(['What we do', 'The program', ...PROGRAM].every((h) => wwa.includes(h)), name, 'who-we-are sections');
   ok(!/<img\b/.test(/<main[\s\S]*<\/main>/.exec(wwaHtml)[0]), name, 'Who We Are has no photo');
-  // Each fact once: the speaker firms and the instrument list are each stated one time on the page.
-  const speakers = (/speakerFirms:\s*\[([^\]]*)\]/.exec(CLUB_SRC) || [, ''])[1].match(/'([^']+)'/g)?.map((x) => x.slice(1, -1)) || [];
-  ok(speakers.length > 0 && speakers.every((f) => count(wwa, f) === 1), name, 'each symposium speaker firm must appear exactly once on Who We Are');
-  ok(count(wwa, 'public equities, green bonds, venture capital, microfinance and clean-energy finance') === 1, name, 'the instrument list must appear exactly once on Who We Are');
-  ok(count(wwa, 'Speakers and the Symposium') === 1, name, 'Speakers and the Symposium must appear once');
+  // Each part of the program is a heading that appears once.
+  ok(PROGRAM.every((h) => count(wwaHtml, `<h3>${h}</h3>`) === 1), name, 'each program part must be one h3 on Who We Are');
   // The sign-in page shows visitors one button and nothing else: no visible heading, no explainer, no small print.
   const membersHtml = htmlOf.get(join(dir, 'members/index.html'));
   const signedOut = (/<div data-state="signedout"[^>]*>([\s\S]*?)<\/div>/.exec(membersHtml) || [, ''])[1];
@@ -268,8 +268,8 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const careers = /<h2>Careers members prepare for<\/h2>[\s\S]*?<\/section>/.exec(plHtml);
   ok(!!careers && /<p>/.test(careers[0]) && !/<li[\s>]/.test(careers[0]) && !/id="careers"/.test(plHtml), name, 'placements careers section must be one paragraph with no list and no #careers anchor');
   ok(!/noindex/.test((/<meta name="robots" content="([^"]*)"/.exec(plHtml) || [])[1] || ''), name, 'placements must be indexable even when empty');
-  ok(plText.includes('MSI alumni have gone on to work at these firms.'), name, 'placements intro line');
-  ok(!/Internship and full-time offers accepted by MSI members|MSI publishes placements as members report them|sign in to add yours/i.test(plText), name, 'old placements lead, empty state or sign-in link is back');
+  ok(plText.includes('RBI alumni have gone on to work at these firms.'), name, 'placements intro line');
+  ok(!/Internship and full-time offers accepted by RBI members|RBI publishes placements as members report them|sign in to add yours/i.test(plText), name, 'old placements lead, empty state or sign-in link is back');
   const groupHeads = [...plHtml.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
   ok(groupHeads.slice(0, 4).join('|') === 'Investment banks|Private equity and credit|Asset management|Consulting', name, `placements groups (got ${groupHeads.join(', ')})`);
   ok(groupHeads.slice(0, FIRM_GROUPS.length).join('|') === FIRM_GROUPS.map((g) => g.title).join('|'), name, 'placements groups must match src/data/firms.ts');
@@ -294,7 +294,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const ldHtml = htmlOf.get(join(dir, 'leadership/index.html'));
   const levels = [...ldHtml.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
   ok(levels.every((v, i) => i === 0 ? v === 1 : v <= levels[i - 1] + 1), name, `leadership heading levels skip (${levels.join(',')})`);
-  ok(!/Executive board<|MSI is run by its executive board/.test(ldHtml), name, 'old Leadership heading or lead sentence is back');
+  ok(!/Executive board<|RBI is run by its executive board/.test(ldHtml), name, 'old Leadership heading or lead sentence is back');
   if (hasData) ok(levels.includes(2), name, 'leadership cards need h2 headings');
   // Leadership: one card per person, each with its own title under the name. No shared role labels.
   const boardCards = [...ldHtml.matchAll(/<article class="person"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
@@ -308,7 +308,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(titled.filter((c) => c.includes('>Co-Vice President of Finance<')).length === 2, name, 'both co-holders must show the shared title on their own card');
   }
   const recr = visibleText(htmlOf.get(join(dir, 'recruitment/index.html')));
-  ok(!/How do members get listed|Is MSI part of the University/.test(recr), name, 'the recruitment question list must be gone');
+  ok(!/How do members get listed|Is RBI part of the University/.test(recr), name, 'the recruitment question list must be gone');
   const recrHtml = htmlOf.get(join(dir, 'recruitment/index.html'));
   ok(recr.includes('General membership is open. Analyst positions are by application.'), name, 'recruitment lead wording');
   ok(/<h2>Positions<\/h2>/.test(recrHtml) && /<h3>General member<\/h3>/.test(recrHtml) && /<h3>Analyst<\/h3>/.test(recrHtml), name, 'recruitment needs its Positions section with both positions');
@@ -337,13 +337,13 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   if (GIT_DATE) ok(/<lastmod>\d{4}-\d\d-\d\dT/.test(sm) && (sm.match(/<lastmod>/g) || []).length === (sm.match(/<url>/g) || []).length, name, 'every sitemap entry needs a lastmod');
   // Structured data on the home page.
   const org = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'Organization');
-  ok(!!org && [].concat(org.alternateName).includes('MSI') && [].concat(org.alternateName).includes('Michigan Impact Investing Symposium'), name, 'Organization alternateName needs MSI and the former name');
+  ok(!!org && [].concat(org.alternateName).includes('RBI') && [].concat(org.alternateName).includes('Michigan Impact Investing Symposium'), name, 'Organization alternateName needs RBI and the former name');
   ok(org?.address?.addressLocality === 'Ann Arbor' && org?.address?.addressRegion === 'MI', name, 'Organization needs the Ann Arbor address');
   ok(!!org?.description, name, 'Organization needs a description');
   ok(!!org?.contactPoint === contact && (!contact || org.contactPoint.url.endsWith(`${base}contact/`)), name, contact ? 'Organization needs a contactPoint with the contact page' : 'Organization must not have a contactPoint without the contact form');
   ok(existsSync(join(dir, 'robots.txt')) && /Sitemap:/.test(readFileSync(join(dir, 'robots.txt'), 'utf8')), name, 'robots.txt with sitemap');
   const llms = readFileSync(join(dir, 'llms.txt'), 'utf8');
-  ok(llms.includes('Michigan Sustainable Investments') && !MEMBER_COUNT.test(llms), name, 'llms.txt content');
+  ok(llms.includes('Ross Banking Initiative') && !MEMBER_COUNT.test(llms), name, 'llms.txt content');
   ok(llms.includes('is an official student club of the Ross School of Business') && !llms.includes('not an official unit'), name, 'llms.txt must say the club is an official Ross club');
   ok(!/resume-guide/i.test(llms), name, 'llms.txt mentions the removed guide');
   ok(/renamed/i.test(llms) && llms.includes('2024'), name, 'llms.txt must state the rename year');
@@ -548,7 +548,7 @@ async function contactMock(dir, mockOrigin, key, { full = true } = {}) {
       else ok(!('authorization' in r.headers), 'contact', 'a publishable-style key must not be sent as a bearer token');
       if (full) {
         ok(await page.locator('#contact-form').isHidden(), 'contact', 'the form must be replaced by the confirmation');
-        ok((await page.locator('#contact-done').innerText()).includes('Your message has been sent to the MSI board.'), 'contact', 'confirmation text');
+        ok((await page.locator('#contact-done').innerText()).includes('Your message has been sent to the RBI board.'), 'contact', 'confirmation text');
         ok(await page.evaluate(() => document.activeElement?.id === 'contact-done') && (await page.getAttribute('#contact-done', 'role')) === 'status', 'contact', 'the confirmation must be a status region with focus');
         ok((await page.getAttribute('#contact-done a', 'href')) === '/', 'contact', 'confirmation needs a link back to the home page');
       }
@@ -657,7 +657,7 @@ async function contactDemo(dir) {
     await card.first().waitFor();
     ok((await card.count()) === 1, 'contact demo', 'the sent message must show on the Messages tab');
     const text = await card.first().innerText();
-    ok(text.includes(tricky) && text.includes('Second line of the message.') && text.includes('Sample Organization') && text.includes('Speaking at MSI') && text.includes('New'), 'contact demo', `card content: ${text}`);
+    ok(text.includes(tricky) && text.includes('Second line of the message.') && text.includes('Sample Organization') && text.includes('Speaking at RBI') && text.includes('New'), 'contact demo', `card content: ${text}`);
     ok(await page.evaluate(() => !window.__xss && !document.querySelector('#messages-list img')), 'contact demo', 'message text must never be treated as HTML');
     ok((await page.getAttribute('#messages-list a[href^="mailto:"]', 'href')) === 'mailto:sample.visitor@example.com', 'contact demo', 'the email must be a mailto link');
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.message-text')).whiteSpace === 'pre-wrap'), 'contact demo', 'line breaks in the message must be kept');

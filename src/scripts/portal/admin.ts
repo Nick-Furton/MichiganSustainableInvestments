@@ -152,7 +152,7 @@ import { getApi, showState, $, $$, setMessage, errText, toCsv, download, UMICH }
   }
 
   // Contact messages. Written by strangers, so every field is shown as plain text (never as HTML).
-  const TOPICS: Record<string, string> = { recruiting: 'Recruiting or meeting members', speaking: 'Speaking at MSI', joining: 'Joining MSI', other: 'Something else' };
+  const TOPICS: Record<string, string> = { recruiting: 'Recruiting or meeting members', speaking: 'Speaking at RBI', joining: 'Joining RBI', other: 'Something else' };
   const when = (iso: string) => new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
   const SIMPLE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const messagesTab = $('#tab-messages')!;

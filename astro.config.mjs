@@ -8,7 +8,7 @@ import { execSync } from 'node:child_process';
 const fileEnv = loadEnv('production', process.cwd(), '');
 for (const [k, v] of Object.entries(fileEnv)) if (process.env[k] === undefined) process.env[k] = v;
 
-const SITE_URL = (process.env.SITE_URL || 'https://michigansustainableinvestments.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://rossbankinginitiative.com').replace(/\/+$/, '');
 let base = process.env.BASE_PATH || '/';
 if (!base.startsWith('/')) base = '/' + base;
 if (!base.endsWith('/')) base += '/';

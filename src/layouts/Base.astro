@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import fontUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import serifUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import serifUrl from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { url, abs } from '../lib/url';
@@ -34,13 +34,13 @@ const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: club.name,
-  alternateName: [club.shortName, club.formerName],
+  alternateName: [club.shortName, club.previousName, club.formerName],
   url: abs(''),
   logo: abs('logo.png'),
-  description: `Student-run sustainable investing club at the ${club.university}. Founded in ${club.founded} as the ${club.formerName}. General membership is open. Analyst positions are by application.`,
+  description: `Student-run club at the Ross School of Business, ${club.university}, that prepares students for careers in banking and finance. Founded in ${club.founded} as the ${club.formerName}. General membership is open. Analyst positions are by application.`,
   foundingDate: String(club.founded),
   address: { '@type': 'PostalAddress', addressLocality: club.location.city, addressRegion: club.location.region, addressCountry: club.location.country },
-  knowsAbout: ['Sustainable investing', 'Impact investing', 'Investment banking', 'Private equity', 'Asset management'],
+  knowsAbout: ['Investment banking', 'Sales and trading', 'Private equity', 'Asset management', 'Valuation', 'Financial modeling'],
   ...(club.contactEmail ? { email: club.contactEmail } : {}),
   ...(contactReady() ? { contactPoint: { '@type': 'ContactPoint', contactType: 'general inquiries', url: abs('contact/') } } : {}),
   ...(Object.values(club.social).some(Boolean) ? { sameAs: Object.values(club.social).filter(Boolean) } : {}),
@@ -64,7 +64,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <link rel="canonical" href={canonical} />
     {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
     {path === '' && club.googleSiteVerification && <meta name="google-site-verification" content={club.googleSiteVerification} />}
-    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
@@ -78,7 +78,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Michigan Sustainable Investments, the sustainable investing club at the University of Michigan." />
+    <meta property="og:image:alt" content="The Ross Banking Initiative logo: a bank front with bull horns behind it, beside the club's name." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -87,19 +87,12 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     {graphs.map((g) => <script type="application/ld+json" set:html={ld(g)} />)}
   </head>
   <body class={bodyClass}>
-    {sample && <div class="preview-banner" role="status">Preview data — not real members</div>}
+    {sample && <div class="preview-banner" role="status">Preview data: not real members</div>}
     <a class="skip-link" href="#main">Skip to main content</a>
     {!bare && <Header current={path} />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
     {!bare && <Footer />}
-    <script>
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach((el) => el.classList.add('in'));
-    </script>
   </body>
 </html>
