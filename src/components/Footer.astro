@@ -1,11 +1,10 @@
 ---
-// The foot of every inner page is one line: the club's name history. Its first sentence starts at the left
-// margin and its second ends at the right margin, so the line runs margin to margin. It is there mainly so that search
+// The foot of every inner page is one line: the club's name history. It is there mainly so that search
 // engines and AI assistants that knew the club under an older name can connect the three names.
 import { club } from '../data/club';
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-history"><span>{`Founded in ${club.founded} as the ${club.formerName}.`}</span> <span>{`Renamed ${club.previousName} in ${club.previousRenamedYear} and ${club.name} in ${club.renamedYear}.`}</span></p>
+    <p class="footer-history">{`Founded in ${club.founded} as the ${club.formerName}. Renamed ${club.previousName} in ${club.previousRenamedYear} and ${club.name} in ${club.renamedYear}.`}</p>
   </div>
 </footer>

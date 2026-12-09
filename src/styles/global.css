@@ -102,7 +102,7 @@ main:focus { outline: none; }
 .section-tight + .section-tight { padding-top: clamp(48px, 6vw, 88px); }
 /* The last block of a page keeps some air above the footer. */
 body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84px); }
-.lead { font-size: clamp(1.3125rem, 2.2vw, 1.5625rem); line-height: 1.45; color: var(--body); max-width: 30em; }
+.lead { font-size: clamp(1.3125rem, 2.2vw, 1.5625rem); line-height: 1.45; color: var(--body); }
 .eyebrow { font-family: var(--font); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
 .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--brass); flex: none; }
 .small { font-size: 1.0625rem; }
@@ -195,7 +195,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 /* The line under the name is two short lines: the school, then the University. */
 .landing-sub { margin: clamp(10px, 1.8vh, 18px) 0 0; font-family: var(--font); font-size: 0.8125rem; line-height: 1.5; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
 .landing-body { padding-top: clamp(12px, 2.4vh, 24px); margin-bottom: auto; padding-bottom: clamp(16px, 3.4vh, 40px); }
-.landing-lead { margin: 0 0 clamp(14px, 2.8vh, 28px); font-size: clamp(1.0625rem, 2.6vh, 1.3125rem); line-height: 1.45; max-width: 34em; }
+.landing-lead { margin: 0 0 clamp(14px, 2.8vh, 28px); font-size: clamp(1.0625rem, 2.6vh, 1.3125rem); line-height: 1.45; }
 .landing-nav ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .btn-row + .landing-nav ul { margin-top: clamp(16px, 3vh, 30px); }
 .landing-nav li { margin: 0; border-bottom: 1px solid var(--line); }
@@ -216,8 +216,15 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
   .landing-nav a:hover .landing-arrow { transform: translateX(4px); color: var(--white); }
 }
 .landing-nav a:active > span { transform: translateX(14px) scale(0.98); }
-/* A short, wide window: the tabs sit two across. */
-@media (min-width: 861px) and (max-height: 640px) { .landing-nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+/* The tabs are always one column, Member Sign-In last. In a short, wide window the rows, the mark and the gaps
+   tighten so the five rows still fit on one screen. */
+@media (min-width: 861px) and (max-height: 700px) {
+  .landing-mark { height: clamp(34px, 7vh, 46px); margin-bottom: clamp(8px, 1.6vh, 12px); }
+  .landing-body { padding-top: clamp(8px, 1.6vh, 14px); padding-bottom: clamp(10px, 2vh, 16px); }
+  .landing-lead { margin-bottom: clamp(10px, 1.8vh, 14px); }
+  .landing-nav a { min-height: clamp(34px, 6.2vh, 44px); font-size: clamp(1.0625rem, 2.9vh, 1.1875rem); }
+  .btn-row + .landing-nav ul { margin-top: clamp(10px, 2vh, 16px); }
+}
 /* Narrow screens: the photo becomes a band across the top with the name set on it. The band takes whatever
    height is left over, so the page still fills exactly one screen on a phone. */
 @media (max-width: 860px) {
@@ -242,7 +249,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 /* The first block of a page sits close under its heading. */
 .page-head + .section-tight { padding-top: clamp(8px, 1.6vw, 24px); }
 .page-head { padding-block: clamp(36px, 5vw, 68px) clamp(10px, 1.6vw, 18px); }
-.page-head h1 { font-size: clamp(2.25rem, 5.4vw, 3.625rem); max-width: 14em; }
+.page-head h1 { font-size: clamp(2.25rem, 5.4vw, 3.625rem); }
 .page-head .lead { margin-top: 16px; }
 
 /* Grids and lists */
@@ -252,15 +259,15 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 @media (max-width: 680px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
 /* Text columns */
-/* A heading sits close to what it introduces and well clear of what came before. Lines stay near 70 characters. */
+/* A heading sits close to what it introduces and well clear of what came before. Text runs the full width of
+   the page, from margin to margin; only the program blocks on Who We Are keep their own narrower grid. */
 .prose h2 { margin: 56px 0 14px; }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { margin: 28px 0 6px; }
 .prose h2 + h3 { margin-top: 4px; }
-.prose { max-width: 62ch; }
+.prose { max-width: none; }
 /* A text column that is also the page wrap stays on the left edge, in line with the page heading. */
 .wrap.prose { max-width: var(--max); }
-.wrap.prose > * { max-width: 62ch; }
 /* Who We Are: the parts of the program sit two across, each under a hairline. */
 .wrap.prose > .program { max-width: 940px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; margin-top: 22px; }
 .program > div { border-top: 1px solid var(--line); padding-top: 18px; }
@@ -268,7 +275,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .program p { margin-bottom: 0; }
 @media (max-width: 700px) { .wrap.prose > .program { grid-template-columns: 1fr; } }
 /* The status line is set off by a short brass rule above it, the same mark as on the home page. No box, no side stripe. */
-.status-block { background: transparent; border: 0; padding: 0; margin: 0; font-size: 1.375rem; color: var(--ink); max-width: 62ch; }
+.status-block { background: transparent; border: 0; padding: 0; margin: 0; font-size: 1.375rem; color: var(--ink); }
 .status-block::before { content: ''; display: block; width: 40px; height: 3px; background: var(--brass); margin-bottom: 20px; }
 .status-block p { margin: 0 0 16px; }
 .status-block p:last-child { margin: 0; }
@@ -284,7 +291,7 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .person-body p { margin: 0 0 4px; }
 .person-small .person-name { font-size: 1.25rem; }
 .person-small .person-body { padding: 12px 0 0; font-size: 1.0625rem; }
-.empty { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; font-size: 1.25rem; color: var(--ink); max-width: 62ch; }
+.empty { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; font-size: 1.25rem; color: var(--ink); }
 .offers-title { margin-bottom: 28px; }
 .year-group { margin-bottom: 40px; max-width: 1000px; }
 .year-group h3 { font-size: 1.875rem; letter-spacing: -0.01em; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
@@ -304,9 +311,9 @@ body:not(.landing-page) main > :last-child { padding-bottom: clamp(48px, 6vw, 84
 .rows .firm { font-weight: 700; }
 @media (max-width: 700px) { .rows li { grid-template-columns: 1fr; padding: 12px 0; } .rows li > :not(.firm) { color: var(--muted); font-size: 1.0625rem; } .rows li > :empty { display: none; } }
 
-/* Footer: one small, quiet line that runs the full width of the page, from margin to margin. */
+/* Footer: one small, quiet line of text that starts at the left margin and runs on like any other text. */
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 18px 20px; margin-top: 0; }
-.footer-history { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2em; font-size: 0.8125rem; line-height: 1.5; color: var(--faint); }
+.footer-history { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--faint); }
 
 /* Preview banner (SAMPLE_DATA builds only) */
 .preview-banner { background: var(--oxblood); color: var(--white); text-align: center; font-family: var(--font); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; }
