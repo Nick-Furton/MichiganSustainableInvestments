@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "test": "node scripts/test-site.mjs",
     "test:db": "bash supabase/tests/run.sh",
-    "preview:shots": "node scripts/preview-shots.mjs"
+    "preview:shots": "node scripts/preview-shots.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

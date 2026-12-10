@@ -10,10 +10,16 @@ export const club = {
   searchVisible: true,
   // Google Search Console ownership tag (the "content" value of the meta tag Google hands out). It is
   // printed in the home page's <head>. Keep it: removing it un-verifies the site in Search Console.
-  // This value belongs to the property https://rossbankinginitiative.com/ (added 2026-12-09). The property for
-  // the old address had its own value, which stopped mattering once that address began forwarding here.
+  // This value belongs to the property https://rossbankinginitiative.com/ (added 2026-12-09).
   // Empty leaves the tag out.
   googleSiteVerification: 'zkMX8aFmCq5H2BWDqHZIu4znRY_Kd8Q8U57yZd8irDs',
+  // Ownership tag of the Search Console property for the old address (https://michigansustainableinvestments.com/).
+  // That address forwards here, so Google reads its tag from this home page. Keep it while the old property is
+  // in use: Search Console's "Change of address" needs both properties verified. Empty leaves the tag out.
+  googleSiteVerificationOldAddress: 'cKAKazvFgFBnHhqwWzVIpT7Jps6wVIvJEFaE3PDAk44',
+  // Bing Webmaster Tools ownership tag (the "content" value of the msvalidate.01 meta tag Bing hands out),
+  // printed in the home page's <head>. Keep it: Bing checks it again from time to time. Empty leaves it out.
+  bingSiteVerification: 'A7F61484745BE0FDFB0A17DF609932B4',
   // Full club name, as written in titles and the footer.
   name: 'Ross Banking Initiative',
   // Short form. Used only after the full name has appeared on a page.

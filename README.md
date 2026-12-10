@@ -40,7 +40,11 @@ Going live: see `docs/SETUP.md`. Before launch: `docs/PRELAUNCH.md`.
 
 The site started hidden from search engines so the board could check it on a real address first. It was made findable on 2026-11-30: `searchVisible` is `true` in `src/data/club.ts`. Set it back to `false` to hide the site from search again. The members area is hidden from search either way.
 
-The site is registered in Google Search Console (property `https://michigansustainableinvestments.com/`, the site's address until December 2026, added 2026-11-30 under the site maintainer's U-M Google account). Ownership is proved by the `google-site-verification` tag in the home page's `<head>`; its value is `googleSiteVerification` in `src/data/club.ts`. Do not remove it. A later board can be added as an owner in Search Console under Settings > Users and permissions, or can verify with a tag of its own.
+The site is registered in Google Search Console under the site maintainer's U-M Google account, as two properties: `https://rossbankinginitiative.com/` (added 2026-12-09) and `https://michigansustainableinvestments.com/` (the site's address until December 2026, added 2026-11-30, now forwarding to the new address). Ownership of each is proved by a `google-site-verification` tag in the home page's `<head>`; the values are `googleSiteVerification` and `googleSiteVerificationOldAddress` in `src/data/club.ts`. Do not remove them. A later board can be added as an owner in Search Console under Settings > Users and permissions, or can verify with a tag of its own.
+
+The site is also registered in Bing Webmaster Tools (added 2026-12-10, same account), proved by the `msvalidate.01` tag in the home page's `<head>` (`bingSiteVerification` in `src/data/club.ts`). Bing's index also feeds DuckDuckGo, Yahoo and Copilot.
+
+To tell Bing and the other IndexNow search engines (Yandex, Seznam, Naver, Yep) that pages changed, run `npm run indexnow` after the change is live. It sends every page in the live sitemap. Google does not use IndexNow: for Google, open Search Console, paste the page's address into the search bar at the top and choose "Request indexing".
 
 ## Typefaces
 

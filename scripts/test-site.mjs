@@ -206,6 +206,10 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const gsv = (/googleSiteVerification:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
   ok(!gsv || home.includes(`<meta name="google-site-verification" content="${gsv}">`), name, 'home needs the Search Console ownership tag from club.ts');
   ok([...htmlOf.values()].filter((h) => h.includes('google-site-verification')).length === (gsv ? 1 : 0), name, 'the Search Console ownership tag belongs on the home page only');
+  // Bing Webmaster Tools ownership tag: same rule.
+  const bsv = (/bingSiteVerification:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
+  ok(!bsv || home.includes(`<meta name="msvalidate.01" content="${bsv}">`), name, 'home needs the Bing Webmaster ownership tag from club.ts');
+  ok([...htmlOf.values()].filter((h) => h.includes('msvalidate.01')).length === (bsv ? 1 : 0), name, 'the Bing Webmaster ownership tag belongs on the home page only');
   // Under the name: the school, then the University, on two lines.
   ok(home.includes('<p class="landing-sub">at the Ross School of Business<br>University of Michigan</p>'), name, 'home needs the two lines under the name: at the Ross School of Business, then University of Michigan');
   const landingNav = /<nav class="landing-nav"[\s\S]*?<\/nav>/.exec(home);

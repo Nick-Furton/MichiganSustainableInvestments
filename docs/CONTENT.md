@@ -148,6 +148,9 @@ The Contact page exists only when the contact form is switched on. The site chec
 ## Search and AI facts (not visible on the pages)
 
 - Home page only: a `google-site-verification` tag in the `<head>` (value `googleSiteVerification` in `src/data/club.ts`). It proves ownership of the site to Google Search Console. Do not remove it.
+- Home page only: a second `google-site-verification` tag (value `googleSiteVerificationOldAddress`) for the Search Console property of the old address, which forwards here. Keep it while that property is in use.
+- Home page only: an `msvalidate.01` tag (value `bingSiteVerification`). It proves ownership of the site to Bing Webmaster Tools. Do not remove it.
+- Site root: a text file named after the IndexNow key, holding the key (`public/119ce90d0edd0a8ef4d1ddba81a9fc4a.txt`). It lets `npm run indexnow` tell Bing and the other IndexNow search engines that pages changed. The key is not a secret.
 - Every page: `og:locale` `en_US`; BreadcrumbList structured data on inner pages (no visible breadcrumbs).
 - Home page Organization data: name; `alternateName` as a list (`RBI` and the two former names); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
 - Leadership: Person data with an `image` when a headshot is published.
