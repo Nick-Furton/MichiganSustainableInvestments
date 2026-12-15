@@ -17,14 +17,16 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 
 ## The briefly used name (temporary)
 
-From December 9 to 15, 2026 the site, and some members' résumés, carried the name Ross Banking Initiative (RBI). Someone who looks that name up should learn that it is the same club. While `briefName.name` in `src/data/club.ts` is filled in, the site says so in four places and nowhere else:
+From December 9 to 15, 2026 the site, and some members' résumés, carried the name Ross Banking Initiative (RBI). Someone who looks that name up should learn that it is the same club. Until January 31, 2027 (`briefName.until` in `src/data/club.ts`, the last day it shows, Ann Arbor time), the site says so in four places and nowhere else:
 
 - The footer line ends with `Briefly known as Ross Banking Initiative (RBI) in December 2026.`
 - A short page at `/ross-banking-initiative/` (`src/pages/[former].astro`). Title: `Ross Banking Initiative (RBI) is now Michigan Banking Initiative`. H1: `Ross Banking Initiative`. Lead: `Ross Banking Initiative (RBI) is now Michigan Banking Initiative (MBI).` Two paragraphs: `In December 2026 the club went by Ross Banking Initiative for a short time before it took the name Michigan Banking Initiative. The two names refer to the same student club at the University of Michigan's Ross School of Business, with the same board, members and programs.` and `A résumé, application or message that mentions Ross Banking Initiative or RBI refers to this club. To read about it, see Who We Are and Leadership.` The page is in the sitemap and in `llms.txt`. It is not in the menu and no page links to it.
 - The Organization data on the home page lists both forms under `alternateName`.
 - `llms.txt` has an `Also known as` fact and a link to the page.
 
-The name does not appear on the home page, in any other page's title or description, or in the logo. The test suite checks all of this. To remove every mention and the page, set `briefName.name` to `''`. A sensible time is after the recruiting season in which those résumés were sent.
+The name does not appear on the home page, in any other page's title or description, or in the logo.
+
+**Takedown.** The board asked for all four to come down in late January 2027. Nobody has to do anything: the site rebuilds itself every 6 hours, and the first rebuild after January 31 (about 1:20 AM Ann Arbor time on February 1) leaves out the page, the footer sentence, the extra names and the `llms.txt` lines. The page's address then shows the site's "Page not found" page. To move the date, change `until`. To remove everything at once, set `briefName.name` to `''`. One catch: GitHub stops a public repository's scheduled rebuilds after 60 days without a commit; the last commit before the takedown was on 2026-12-15, so the rebuilds run until about 2027-02-13, which covers it. The test suite builds the site as it will look on January 31 and on February 1 and checks both.
 
 ## Global
 

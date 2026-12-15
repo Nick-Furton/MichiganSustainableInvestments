@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { url } from '../lib/url';
-import { club } from '../data/club';
+import { club, activeBriefName } from '../data/club';
 
 // TEMPORARY PAGE. For a few days in December 2026 the club went by another name (club.briefName in
 // src/data/club.ts), and some résumés and messages carry it. This page is what a person or an AI assistant
 // finds when they look that name up: it says, in plain sentences, that it is the same club.
-// It is in the sitemap and llms.txt but not in the menu. Emptying club.briefName.name removes it.
+// It is in the sitemap and llms.txt but not in the menu. It is built only until briefName.until (late January 2027);
+// the first rebuild after that day leaves it out. Emptying club.briefName.name removes it at once.
 export function getStaticPaths() {
-  const b = club.briefName;
-  return b.name ? [{ params: { former: b.path.replace(/\/+$/, '') } }] : [];
+  const b = activeBriefName();
+  return b ? [{ params: { former: b.path.replace(/\/+$/, '') } }] : [];
 }
 const b = club.briefName;
 const crumbs = [{ name: b.name, path: b.path }];

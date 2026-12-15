@@ -27,9 +27,13 @@ const REMOVED_TEXT = ['Who has spoken at MBI', 'Where the work happens', 'Sustai
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
 // The name the club used for a few days in December 2026 (club.briefName). While it is filled in, the footer line
 // ends with a sentence about it and a short page explains it. Emptying briefName.name removes both.
-const BRIEF = (() => { const m = /briefName:\s*\{\s*name:\s*'([^']*)',\s*shortName:\s*'([^']*)',\s*when:\s*'([^']*)',\s*path:\s*'([^']*)'/.exec(CLUB_SRC); return m ? { name: m[1], shortName: m[2], when: m[3], path: m[4] } : null; })();
-const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Michigan Banking Initiative in 2026.'
-  + (BRIEF && BRIEF.name ? ` Briefly known as ${BRIEF.name} (${BRIEF.shortName}) in ${BRIEF.when}.` : '');
+// It shows through briefName.until (its last day, Ann Arbor time) and is gone from the first build after that day.
+const BRIEF = (() => { const m = /briefName:\s*\{\s*name:\s*'([^']*)',\s*shortName:\s*'([^']*)',\s*when:\s*'([^']*)',\s*path:\s*'([^']*)'(?:,\s*until:\s*'([^']*)')?/.exec(CLUB_SRC); return m ? { name: m[1], shortName: m[2], when: m[3], path: m[4], until: m[5] || '' } : null; })();
+const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Detroit' });
+const briefShowsOn = (day) => !!(BRIEF && BRIEF.name && (!BRIEF.until || day <= BRIEF.until));
+const dayAfter = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10); };
+const historyFor = (brief) => 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Michigan Banking Initiative in 2026.'
+  + (brief ? ` Briefly known as ${BRIEF.name} (${BRIEF.shortName}) in ${BRIEF.when}.` : '');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
 const INTEREST_SRC = CLUB_SRC.slice(CLUB_SRC.indexOf('interestForm:'));
@@ -52,7 +56,7 @@ async function build(name, env) {
   const outDir = join(OUT, name);
   rmSync(outDir, { recursive: true, force: true });
   const clean = { ...process.env };
-  for (const k of ['SITE_URL', 'BASE_PATH', 'PUBLIC_SUPABASE_URL', 'PUBLIC_SUPABASE_ANON_KEY', 'SAMPLE_DATA', 'SEARCH_VISIBLE']) delete clean[k];
+  for (const k of ['SITE_URL', 'BASE_PATH', 'PUBLIC_SUPABASE_URL', 'PUBLIC_SUPABASE_ANON_KEY', 'SAMPLE_DATA', 'SEARCH_VISIBLE', 'SITE_TODAY']) delete clean[k];
   const full = { ...clean, ...env };
   const pre = await run('node', ['scripts/prebuild.mjs'], full);
   if (pre.status !== 0) { console.error(pre.stdout, pre.stderr); fail(name, 'prebuild failed'); return null; }
@@ -72,8 +76,10 @@ function visibleText(html) {
 
 // The sitemap carries lastmod (the newest commit's date) only when git can say what it is.
 const GIT_DATE = spawnSync('git', ['log', '-1', '--format=%cI']).stdout?.toString().trim();
-function checkVariant(name, dir, { base = '/', sample = false, data = false, contact = false }) {
+// brief: whether the build should still show the briefly used name (true while today is on or before briefName.until).
+function checkVariant(name, dir, { base = '/', sample = false, data = false, contact = false, brief = briefShowsOn(TODAY) }) {
   const hasData = sample || data;
+  const HISTORY = historyFor(brief);
   console.log(`\n== ${name} ==`);
   const files = walk(dir);
   const pages = files.filter((f) => f.endsWith('.html'));
@@ -350,7 +356,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   // The name used briefly in December 2026: one short page, the last sentence of the footer line, and the machine-readable
   // facts. It is not in the menu, not on the home page, and in no other page's title or wording.
   ok(!!BRIEF, name, 'club.ts needs a briefName entry (name may be empty)');
-  if (BRIEF && BRIEF.name) {
+  if (brief) {
     const bFile = join(dir, BRIEF.path, 'index.html');
     ok(existsSync(bFile), name, `/${BRIEF.path} must exist while briefName is filled in`);
     const b = htmlOf.get(bFile) || '';
@@ -370,8 +376,13 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
       ok(!(t + ' ' + d + ' ' + rest).includes(BRIEF.name) && !new RegExp(`\\b${BRIEF.shortName}\\b`).test(t + ' ' + d + ' ' + rest), w, 'the briefly used name belongs only in the footer line and on its own page');
       ok(!new RegExp(`href="[^"]*/${BRIEF.path}"`).test(html), w, 'the old-name page is not linked from the menu or the pages');
     }
-  } else if (BRIEF) {
-    ok(![...htmlOf.keys()].some((p) => /ross-banking-initiative/.test(p)), name, 'the old-name page must not exist once briefName is empty');
+  } else if (BRIEF && BRIEF.name) {
+    // After its last day: the page, the footer sentence, the extra names and the llms.txt lines are all gone.
+    ok(!existsSync(join(dir, BRIEF.path)), name, `/${BRIEF.path} must be gone after ${BRIEF.until}`);
+    ok(!sm.includes(`/${BRIEF.path}<`), name, 'the old-name page must be out of the sitemap after its last day');
+    ok(![...htmlOf.values()].some((h) => h.includes(BRIEF.name) || h.includes('Briefly known as')), name, 'a page still mentions the briefly used name after its last day');
+    ok(![].concat(org?.alternateName).includes(BRIEF.name) && ![].concat(org?.alternateName).includes(BRIEF.shortName), name, 'Organization alternateName still lists the briefly used name');
+    ok(!readFileSync(join(dir, 'llms.txt'), 'utf8').includes(BRIEF.name), name, 'llms.txt still mentions the briefly used name');
   }
   ok(org?.address?.addressLocality === 'Ann Arbor' && org?.address?.addressRegion === 'MI', name, 'Organization needs the Ann Arbor address');
   ok(!!org?.description, name, 'Organization needs a description');
@@ -915,6 +926,13 @@ async function smoke(dir) {
 
 const prod = await build('prod', { SEARCH_VISIBLE: '1' });
 if (prod) checkVariant('production', prod, {});
+// The briefly used name on its last day, then on the day after: everything about it must be there, then gone.
+if (BRIEF && BRIEF.name && BRIEF.until) {
+  const last = await build('brief-last-day', { SEARCH_VISIBLE: '1', SITE_TODAY: BRIEF.until });
+  if (last) checkVariant(`old name on its last day (${BRIEF.until})`, last, { brief: true });
+  const after = await build('brief-day-after', { SEARCH_VISIBLE: '1', SITE_TODAY: dayAfter(BRIEF.until) });
+  if (after) checkVariant(`old name the day after (${dayAfter(BRIEF.until)})`, after, { brief: false });
+}
 const based = await build('base', { BASE_PATH: '/msi-site/', SITE_URL: 'https://example.github.io', SEARCH_VISIBLE: '1' });
 if (based) checkVariant('base-path /msi-site/', based, { base: '/msi-site/' });
 const sampled = await build('sample', { SAMPLE_DATA: '1', SEARCH_VISIBLE: '1' });

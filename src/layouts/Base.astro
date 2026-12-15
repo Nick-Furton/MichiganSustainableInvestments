@@ -5,7 +5,7 @@ import serifUrl from '@fontsource/dm-serif-display/files/dm-serif-display-latin-
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { url, abs } from '../lib/url';
-import { club } from '../data/club';
+import { club, activeBriefName } from '../data/club';
 import { isSample } from '../lib/members';
 import { searchVisible } from '../lib/visibility';
 import { contactReady } from '../lib/contact';
@@ -27,6 +27,8 @@ const ogImage = abs('og.png');
 const sample = isSample();
 // Members-area pages are always hidden from search; every page is hidden during the soft launch.
 const hideFromSearch = noindex || !searchVisible();
+// The name used briefly in December 2026, until its last day (see briefName in src/data/club.ts).
+const brief = activeBriefName();
 
 // The club's facts in the form search engines and AI assistants read (home page only). Everything here is also
 // stated on the pages; nothing is claimed here that a visitor cannot see.
@@ -34,7 +36,7 @@ const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: club.name,
-  alternateName: [club.shortName, ...(club.briefName.name ? [club.briefName.name, club.briefName.shortName] : []), club.previousName, club.formerName],
+  alternateName: [club.shortName, ...(brief ? [brief.name, brief.shortName] : []), club.previousName, club.formerName],
   url: abs(''),
   logo: abs('logo.png'),
   description: `Student-run club at the Ross School of Business, ${club.university}, that prepares students for careers in banking and finance. Founded in ${club.founded} as the ${club.formerName}. General membership is open. Analyst positions are by application.`,

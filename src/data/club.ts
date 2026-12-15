@@ -40,12 +40,14 @@ export const club = {
   // Year the club took its current name.
   renamedYear: 2026,
   // TEMPORARY NOTE ABOUT AN OLDER NAME. For a few days in December 2026 the club went by "Ross Banking
-  // Initiative (RBI)", and some résumés and messages carry that name. While `name` here is filled in:
+  // Initiative (RBI)", and some résumés and messages carry that name. Until the end date below:
   //   - the footer line on every inner page ends with one more sentence, "Briefly known as ... in {when}.",
   //   - a page at /{path} says that it is the same club (it is in the sitemap and llms.txt, not in the menu),
   //   - the facts that search engines and AI assistants read on the home page list it as another name.
-  // To remove every one of those later, set name to ''.
-  briefName: { name: 'Ross Banking Initiative', shortName: 'RBI', when: 'December 2026', path: 'ross-banking-initiative/' },
+  // until: the LAST day all of that shows (YYYY-MM-DD, Ann Arbor time). The board asked for it to come down in
+  // late January 2027. The site rebuilds itself every 6 hours, so the first rebuild after that day removes all
+  // three with nobody touching anything. Setting name to '' removes them at once.
+  briefName: { name: 'Ross Banking Initiative', shortName: 'RBI', when: 'December 2026', path: 'ross-banking-initiative/', until: '2027-01-31' },
   // Dues, written as it should read on the page. Empty hides the dues row and the dues question.
   dues: '$25 per semester',
   // Public contact address of the VP of External. Empty hides it.
@@ -73,11 +75,20 @@ export const club = {
   },
 };
 
-// The name-history line at the foot of every inner page. The last sentence is there only while briefName is filled in.
-export function historyLine() {
+// Today's date in Ann Arbor as YYYY-MM-DD, read when the site is built. Tests set SITE_TODAY to try other days.
+export const today = () => process.env.SITE_TODAY || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Detroit' });
+
+// The briefly used name while it should still show, or null once its name is empty or its last day has passed.
+export function activeBriefName() {
   const b = club.briefName;
+  return b.name && (!b.until || today() <= b.until) ? b : null;
+}
+
+// The name-history line at the foot of every inner page. The last sentence is there only while activeBriefName() is set.
+export function historyLine() {
+  const b = activeBriefName();
   return `Founded in ${club.founded} as the ${club.formerName}. Renamed ${club.previousName} in ${club.previousRenamedYear} and ${club.name} in ${club.renamedYear}.`
-    + (b.name ? ` Briefly known as ${b.name} (${b.shortName}) in ${b.when}.` : '');
+    + (b ? ` Briefly known as ${b.name} (${b.shortName}) in ${b.when}.` : '');
 }
 
 // Apply is offered only while a cycle is open or has dates. Otherwise the button would lead nowhere.
