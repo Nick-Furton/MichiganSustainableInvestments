@@ -1,6 +1,6 @@
-# RBI website: content spec
+# MBI website: content spec
 
-In December 2026 the club was renamed from Michigan Sustainable Investments (MSI) to Ross Banking Initiative (RBI), and the site was restyled and reworded for a banking club. This document was updated for that change on 2026-12-09.
+In December 2026 the club was renamed from Michigan Sustainable Investments (MSI) to Michigan Banking Initiative (MBI), and the site was restyled and reworded for a banking club. From December 9 to 15 the site carried the name Ross Banking Initiative (RBI); the University then approved Michigan Banking Initiative. See "The briefly used name" below. This document was updated on 2026-12-15.
 
 Wording below is final. The lines that were drafted from the club's public description were confirmed on
 2026-11-30, before the site was made findable in search (they are listed in `docs/PRELAUNCH.md`).
@@ -12,20 +12,31 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 - No invented numbers, placements, rankings or superlatives. If a fact is unknown, leave the element out.
 - Never use: empower, unlock, elevate, journey, vibrant, passionate, delve, foster, comprehensive, cutting-edge,
   world-class, "not just X but Y". No exclamation marks.
-- Always "Ross Banking Initiative (RBI)" on first mention per page; never "RBI" alone in a title tag.
+- Always "Michigan Banking Initiative (MBI)" on first mention per page; never "MBI" alone in a title tag.
 - The University is named only after the club name ("… at the University of Michigan"). No Block M, no U-M logo.
+
+## The briefly used name (temporary)
+
+From December 9 to 15, 2026 the site, and some members' résumés, carried the name Ross Banking Initiative (RBI). Someone who looks that name up should learn that it is the same club. While `briefName.name` in `src/data/club.ts` is filled in, the site says so in four places and nowhere else:
+
+- The footer line ends with `Briefly known as Ross Banking Initiative (RBI) in December 2026.`
+- A short page at `/ross-banking-initiative/` (`src/pages/[former].astro`). Title: `Ross Banking Initiative (RBI) is now Michigan Banking Initiative`. H1: `Ross Banking Initiative`. Lead: `Ross Banking Initiative (RBI) is now Michigan Banking Initiative (MBI).` Two paragraphs: `In December 2026 the club went by Ross Banking Initiative for a short time before it took the name Michigan Banking Initiative. The two names refer to the same student club at the University of Michigan's Ross School of Business, with the same board, members and programs.` and `A résumé, application or message that mentions Ross Banking Initiative or RBI refers to this club. To read about it, see Who We Are and Leadership.` The page is in the sitemap and in `llms.txt`. It is not in the menu and no page links to it.
+- The Organization data on the home page lists both forms under `alternateName`.
+- `llms.txt` has an `Also known as` fact and a link to the page.
+
+The name does not appear on the home page, in any other page's title or description, or in the logo. The test suite checks all of this. To remove every mention and the page, set `briefName.name` to `''`. A sensible time is after the recruiting season in which those résumés were sent.
 
 ## Global
 
-- Site name: `Ross Banking Initiative`
+- Site name: `Michigan Banking Initiative`
 - Descriptor: `A student club at the Ross School of Business that prepares University of Michigan students for careers in banking and finance.`
 - Header (every page except the home page): the logo (links home), five tabs `Who We Are` · `Placements` · `Leadership` · `Recruitment` · `Member Sign-In` (→ /members/), and at most one button. The tabs all look the same; Member Sign-In is the last one and stays marked as the current tab on every members page. The button is `Apply` (→ /recruitment/) while applications are open or scheduled (`applyOffered()` in `src/data/club.ts`); otherwise `Contact` (→ /contact/) when the contact form is switched on; otherwise there is no button. The tab list is `src/lib/nav.ts`.
-- Footer (every page except the home page): one line of text and nothing else, small, in a faint grey, starting at the left margin: `Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Ross Banking Initiative in 2026.` The two sentences run on with an ordinary space between them. It is there mainly so search engines and AI assistants can connect the club's three names. No logo, no links, no other sentence. On a short page (Member Sign-In, the 404 page) the footer sits at the bottom of the screen, not straight under the content. **The club's history lives here, and in the Organization data for search engines. Pages do not repeat it.** Never write that the club is not an official unit of the University (the tests keep that wording out).
+- Footer (every page except the home page): one line of text and nothing else, small, in a faint grey, starting at the left margin: `Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Michigan Banking Initiative in 2026. Briefly known as Ross Banking Initiative (RBI) in December 2026.` The sentences run on with an ordinary space between them, and the last one is there only while `briefName` is filled in (see "The briefly used name" below). The line is built by `historyLine()` in `src/data/club.ts`. It is there mainly so search engines and AI assistants can connect the club's names. No logo, no links, no other sentence. On a short page (Member Sign-In, the 404 page) the footer sits at the bottom of the screen, not straight under the content. **The club's history lives here, and in the Organization data for search engines. Pages do not repeat it.** Never write that the club is not an official unit of the University (the tests keep that wording out).
 - The old sustainability wording (sustainable investing, impact, green bonds, ESG, climate, the Symposium) must not appear on any page outside that one history line. The test suite checks this on every page.
 - The footer has no links. Every link it used to hold is in the header.
 - There is no Privacy page. It was removed on purpose in November 2026, along with every link to it. The test suite checks that the page and its links stay out.
-- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the club's standing at Ross, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at RBI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
-- Placeholder photo: only the home page has one (`src/assets/placeholder/presenting-hero.jpg`). Alt text: `A presenter in a dark suit points to a slide while an audience looks on.` (No caption. Never describe the people as RBI members.)
+- **Say each fact once.** A fact (the speaker firms, the list of instruments, the club's history, the club's standing at Ross, a sign-in sentence) is written in one place and not repeated on the same page or across pages. The test suite checks the main ones. Wording removed on purpose (for example `Who has spoken at MBI`, `Common questions`, `Contact details will be posted here`, `does not speak for it`) is checked to stay out.
+- Placeholder photo: only the home page has one (`src/assets/placeholder/presenting-hero.jpg`). Alt text: `A presenter in a dark suit points to a slide while an audience looks on.` (No caption. Never describe the people as MBI members.)
 
 
 ## Look
@@ -40,11 +51,11 @@ Facts live in ONE file (`src/data/club.ts`) so the board can change them without
 
 The home page is a one-screen landing page. It has no site header and no site footer, and it is built to fit the window without scrolling.
 
-- Title: `Ross Banking Initiative | University of Michigan`
-- Description: `Ross Banking Initiative (RBI) is a student-run club at the Ross School of Business, University of Michigan. Members prepare for careers in banking and finance.`
+- Title: `Michigan Banking Initiative | University of Michigan`
+- Description: `Michigan Banking Initiative (MBI) is a student-run club at the Ross School of Business, University of Michigan. Members prepare for careers in banking and finance.`
 - Photo: placeholder `presenting-hero.jpg` (`src/assets/placeholder/presenting-hero.jpg`), on the left on a wide screen. On a narrow screen it becomes a band across the top with the name on it. Alt text is the placeholder alt text under Global.
-- H1: `Ross Banking Initiative`, plain text (no underline or highlight), with the logo mark above it and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
-- Lead: `Welcome to RBI. Members prepare for careers in investment banking, private equity and asset management.`
+- H1: `Michigan Banking Initiative`, plain text (no underline or highlight), with the logo mark above it and, under the name, two short lines set in small, spaced capitals: `at the Ross School of Business` then `University of Michigan`. Keep both lines short: a longer line wraps and the page stops fitting one screen.
+- Lead: `Welcome to MBI. Members prepare for careers in investment banking, private equity and asset management.`
 - Buttons, only for visitors: `Apply` (→ /recruitment/) while applications are open or scheduled; `Contact us` (→ /contact/) when the contact form is switched on. `Contact us` is dark when it is the only button and outline when `Apply` is also shown. With neither, there is no button row at all.
 - Tabs, always stacked in one column, in this order, each a row with an arrow: `Who We Are` · `Placements` · `Leadership` · `Recruitment` · `Member Sign-In` (last). They never sit side by side; in a short, wide window the rows and gaps tighten so all five still fit.
 - No small print. The sentence that the club is an official student club of the Ross School of Business and that nothing on the site is investment advice was removed from every page in December 2026, with the sign-in link that followed it. The test suite keeps both out. (`llms.txt` still states that the club is an official Ross club.)
@@ -60,11 +71,11 @@ At 320x568 and 844x390 the page may scroll, but nothing may be cut off and the M
 
 Absorbs the old Program page.
 
-- Title: `Who We Are | Ross Banking Initiative`
-- Description: `Ross Banking Initiative (RBI) is a student-run club at the University of Michigan's Ross School of Business. What the club does and how its Analyst Program works.`
+- Title: `Who We Are | Michigan Banking Initiative`
+- Description: `Michigan Banking Initiative (MBI) is a student-run club at the University of Michigan's Ross School of Business. What it does and how its Analyst Program works.`
 - H1: `Who we are`
-- Lead: `Ross Banking Initiative (RBI) prepares University of Michigan students for careers in banking and finance. It was founded in 2019 and is run entirely by students.`
-- H2 `What we do`: `RBI teaches the technical and professional skills that careers in banking and finance require. Members follow financial markets, hear from people who work in the industry and practise the material in projects. Prior finance experience is not required.`
+- Lead: `Michigan Banking Initiative (MBI) prepares University of Michigan students for careers in banking and finance. It was founded in 2019 and is run entirely by students.`
+- H2 `What we do`: `MBI teaches the technical and professional skills that careers in banking and finance require. Members follow financial markets, hear from people who work in the industry and practise the material in projects. Prior finance experience is not required.`
 - H2 `The program`, then four H3 blocks:
   - `Analyst Program`: `Analysts attend weekly education sessions. The curriculum covers accounting, valuation, financial modeling, transaction analysis, market analysis and recruiting preparation.`
   - `Desks and projects`: `Analysts work in desks, each focused on an area such as markets, industry coverage or transactions. Each desk completes projects during the semester and presents them to the club.`
@@ -76,28 +87,28 @@ Absorbs the old Program page.
 ## Placements (`/placements/`)
 
 - Always in the nav and footer, always indexable and in the sitemap.
-- Title: `Placements | Ross Banking Initiative`
-- Description: `Firms where alumni of Ross Banking Initiative (RBI) have worked, in investment banking, private equity, asset management and consulting.`
+- Title: `Placements | Michigan Banking Initiative`
+- Description: `Firms where alumni of Michigan Banking Initiative (MBI) have worked, in investment banking, private equity, asset management and consulting.`
 - H1: `Placements`
-- Intro line: `RBI alumni have gone on to work at these firms.`
+- Intro line: `MBI alumni have gone on to work at these firms.`
 - Logo wall: four groups, each with an H2 (a thin rule under it), in this order: `Investment banks` · `Private equity and credit` · `Asset management` · `Consulting`. Each firm is one logo in a column list (28 in all as of December 2026), shown in its own colours. Each group's logos sit together on one white panel, because most firm logos are black or navy and would vanish on the black page. The logo's alt text is the firm's name. No member names appear in the wall.
 - **Where to edit the list:** `src/data/firms.ts` lists the groups, the firms and each firm's logo file. Logo files are in `public/firms/`; `public/firms/SOURCES.txt` records where each one came from. To add a firm, add its logo file, then add a line to `src/data/firms.ts`. A firm with no logo file is shown as its name in type. Add or remove a firm only on the board's say-so. The page reads each logo's size when the site is built.
-- **Who is behind each firm:** every firm must be backed by at least one named person from RBI in the board's private placements record. That record names people, so it is kept outside this repo (the repo is public). The rule: the person works or worked at the firm full-time, found with medium confidence or better. Internships are recorded there but do not add a firm. Add the person to the record before adding the firm here.
+- **Who is behind each firm:** every firm must be backed by at least one named person from MBI in the board's private placements record. That record names people, so it is kept outside this repo (the repo is public). The rule: the person works or worked at the firm full-time, found with medium confidence or better. Internships are recorded there but do not add a firm. Add the person to the record before adding the firm here.
 - H2 `Offers by year` (only when members have reported offers that the board approved): H3 year headings, newest first. Each row, plain text: firm · group or team · `Internship` or `Full-time` · member name (only if that member consented to show it) · class year. Footnote: `Updated {Month YYYY}.` When there are no offers, this section is not on the page.
 - H2 `Careers members prepare for`: one paragraph, no list, no `#careers` anchor: `Members recruit for investment banking, sales and trading, private equity and asset management. The Analyst Program covers the accounting, valuation and financial modeling that those interviews test.`
 
 ## Leadership (`/leadership/`)
 
-- Title: `Leadership | Ross Banking Initiative`
-- Description: `The executive board of Ross Banking Initiative (RBI) at the University of Michigan: the students who run the club, with their roles and class years.`
+- Title: `Leadership | Michigan Banking Initiative`
+- Description: `The executive board of Michigan Banking Initiative (MBI) at the University of Michigan: the students who run the club, with their roles and class years.`
 - H1: `Leadership`
 - No lead sentence and no `Executive board` heading. Approved profiles that have a board title come first, one card per person, with the person's name as an H2 (so the headings run H1 then H2, with no skipped level). Cards: headshot, name, **the person's own board title**, class year, major, LinkedIn link. Every card carries its own title, so two co-presidents each show `Co-President`. **Do not replace the titles on the cards with a shared label above a group** (tried in November 2026; the club prefers a title on each card). People who share a title are kept next to each other, wherever each was placed in the order; the pair sits where its first holder sits. Titles that differ only in capitals or spacing count as the same. Then H2 `Members`: approved profiles without a title, only when there are any. Board titles and order are set by an administrator, never by the member. `llms.txt` lists the board one line per title (`- Title: Name, Name`).
 - Empty state (no approved profiles): `Board profiles are being added. Members can sign in to add theirs.` + link `Member sign-in →`. While empty the page is `noindex` and out of the sitemap.
 
 ## Recruitment (`/recruitment/`)
 
-- Title: `Recruitment | Ross Banking Initiative`
-- Description: `How to join Ross Banking Initiative (RBI) at the University of Michigan. General membership is open. Analyst positions are by application.`
+- Title: `Recruitment | Michigan Banking Initiative`
+- Description: `How to join Michigan Banking Initiative (MBI) at the University of Michigan. General membership is open. Analyst positions are by application.`
 - H1: `Recruitment`
 - Lead: `General membership is open. Analyst positions are by application.`
 - Under the lead, when `selectivity` is set in `club.ts`: `In {term}, {applied} students applied and {admitted} were admitted.` (hidden otherwise)
@@ -116,20 +127,20 @@ Absorbs the old Program page.
 
 The Contact page exists only when the contact form is switched on. The site checks this each time it is built: it asks the database whether `supabase/03_contact.sql` has been run. Until then there is no Contact page, no link to it, and the home page shows `Member sign-in` as its second button (see Home).
 
-- Title: `Contact | Ross Banking Initiative`
-- Description: `Contact Ross Banking Initiative (RBI), the student banking and finance club at the University of Michigan's Ross School of Business.`
+- Title: `Contact | Michigan Banking Initiative`
+- Description: `Contact Michigan Banking Initiative (MBI), the student banking and finance club at the University of Michigan's Ross School of Business.`
 - H1: `Contact`
-- Lead: `Send the RBI board a message.`
+- Lead: `Send the MBI board a message.`
 - Fields, in this order:
   - `Name` — required, up to 120 characters.
   - `Email` — required.
   - `Firm, school or organization` — optional, up to 160 characters.
-  - `What is this about?` — required. Choices: `Recruiting or meeting members` · `Speaking at RBI` · `Joining RBI` · `Something else`. None is chosen to start with.
+  - `What is this about?` — required. Choices: `Recruiting or meeting members` · `Speaking at MBI` · `Joining MBI` · `Something else`. None is chosen to start with.
   - `Message` — required, 10 to 4,000 characters. Hint: `10 to 4,000 characters.`
   - A hidden field that people never see, labelled `Leave this field empty`. Robots fill it in; a message that fills it is thrown away silently.
-- Button: `Send message`. Under it: `Your message goes to the RBI board.`
+- Button: `Send message`. Under it: `Your message goes to the MBI board.`
 - While sending, the button reads `Sending…` and cannot be pressed again.
-- On success the form is replaced by: `Your message has been sent to the RBI board.` and a link `Back to the home page`.
+- On success the form is replaced by: `Your message has been sent to the MBI board.` and a link `Back to the home page`.
 - Field messages: `Enter your name.` · `Enter a valid email address.` · `Choose what this is about.` · `Write at least 10 characters.` · `Keep the message to 4,000 characters or fewer.` · `Keep this to 160 characters or fewer.`
 - Limits, answered by the database: `You have sent three messages today. Try again tomorrow.` (one sender, three a day) · `The form is busy. Try again in an hour.` (twenty an hour for everyone, or 500 unhandled messages waiting).
 - Any other failure: `Your message was not sent. Check your connection and try again.` Whatever the person typed stays in the form.
@@ -152,7 +163,7 @@ The Contact page exists only when the contact form is switched on. The site chec
 - Home page only: an `msvalidate.01` tag (value `bingSiteVerification`). It proves ownership of the site to Bing Webmaster Tools. Do not remove it.
 - Site root: a text file named after the IndexNow key, holding the key (`public/119ce90d0edd0a8ef4d1ddba81a9fc4a.txt`). It lets `npm run indexnow` tell Bing and the other IndexNow search engines that pages changed. The key is not a secret.
 - Every page: `og:locale` `en_US`; BreadcrumbList structured data on inner pages (no visible breadcrumbs).
-- Home page Organization data: name; `alternateName` as a list (`RBI` and the two former names); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
+- Home page Organization data: name; `alternateName` as a list (`MBI` and the two former names); description; founding date; address (Ann Arbor, MI, US, from `club.location`); `knowsAbout`; `contactPoint` with the Contact page address only when the contact form is on; `email` only when `contactEmail` is set.
 - Leadership: Person data with an `image` when a headshot is published.
 - `llms.txt`: states the rename year, and has a `Leadership` list (name, title) when board members are published.
 - Sitemap: each entry has `lastmod`, the date of the newest git commit (left out when git is not available).

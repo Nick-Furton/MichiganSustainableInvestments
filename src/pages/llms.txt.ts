@@ -7,6 +7,7 @@ import { loadMembers, boardRoles } from '../lib/members';
 // Plain-text summary for AI crawlers, generated from src/data/club.ts.
 export async function GET() {
   const a = club.application;
+  const brief = club.briefName;
   // Board members who chose to publish their profile (the same people as on the Leadership page).
   const board = boardRoles((await loadMembers()).profiles);
   const lines = [
@@ -22,10 +23,12 @@ export async function GET() {
     `- [Leadership](${abs('leadership/')}): the executive board`,
     `- [Recruitment](${abs('recruitment/')}): how to apply${a.state === 'open' && a.closes ? `; applications open until ${formatDate(a.closes)}` : ''}`,
     ...(contactReady() ? [`- [Contact](${abs('contact/')}): send the board a message`] : []),
+    ...(brief.name ? [`- [${brief.name}](${abs(brief.path)}): the same club under a name it used briefly in ${brief.when}`] : []),
     '',
     '## Facts',
     `- Founded: ${club.founded}`,
     `- Formerly: ${club.formerName}, then ${club.previousName} from ${club.previousRenamedYear} (renamed ${club.name} in ${club.renamedYear})`,
+    ...(brief.name ? [`- Also known as: ${brief.name} (${brief.shortName}), a name the club used briefly in ${brief.when}. ${brief.name} and ${club.name} are the same club.`] : []),
     ...(club.dues ? [`- Dues: ${club.dues}`] : []),
     ...(club.contactEmail ? [`- Contact: ${club.contactEmail}`] : []),
     '',

@@ -1,4 +1,4 @@
-# Ross Banking Initiative website
+# Michigan Banking Initiative website
 
 A fast, static website for the club, plus a members area where students write their own profiles and the board approves them. The public Leadership and Placements pages are rebuilt automatically from approved profiles.
 

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/url';
+import { club } from '../data/club';
+
+// TEMPORARY PAGE. For a few days in December 2026 the club went by another name (club.briefName in
+// src/data/club.ts), and some résumés and messages carry it. This page is what a person or an AI assistant
+// finds when they look that name up: it says, in plain sentences, that it is the same club.
+// It is in the sitemap and llms.txt but not in the menu. Emptying club.briefName.name removes it.
+export function getStaticPaths() {
+  const b = club.briefName;
+  return b.name ? [{ params: { former: b.path.replace(/\/+$/, '') } }] : [];
+}
+const b = club.briefName;
+const crumbs = [{ name: b.name, path: b.path }];
+---
+<Base
+  path={b.path}
+  crumbs={crumbs}
+  title={`${b.name} (${b.shortName}) is now ${club.name}`}
+  description={`${b.name} (${b.shortName}) is a name that ${club.name} (${club.shortName}), a student club at the ${club.university}, used briefly in ${b.when}.`}
+>
+  <PageHead title={b.name} lead={`${b.name} (${b.shortName}) is now ${club.name} (${club.shortName}).`} />
+  <section class="section-tight">
+    <div class="wrap prose">
+      <p>In {b.when} the club went by {b.name} for a short time before it took the name {club.name}. The two names refer to the same student club at the {club.university}'s Ross School of Business, with the same board, members and programs.</p>
+      <p>A résumé, application or message that mentions {b.name} or {b.shortName} refers to this club. To read about it, see <a href={url('who-we-are/')}>Who We Are</a> and <a href={url('leadership/')}>Leadership</a>.</p>
+    </div>
+  </section>
+</Base>

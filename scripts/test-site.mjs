@@ -22,10 +22,14 @@ const ok = (cond, where, msg) => { checks++; if (!cond) fail(where, msg); };
 const BANNED = ['empower', 'unlock', 'elevate', 'journey', 'vibrant', 'passionate', 'delve', 'foster', 'comprehensive', 'cutting-edge', 'world-class'];
 // The small print that used to sit at the foot of the home page (and of every footer). It was removed on purpose.
 const GONE_NOTICE = /Nothing on this site is investment advice|is an official student club of the Ross School of Business/;
-const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Ross Banking Initiative in 2026.';
 // Wording that was removed on purpose. It must not come back on any page.
-const REMOVED_TEXT = ['Who has spoken at RBI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
+const REMOVED_TEXT = ['Who has spoken at MBI', 'Where the work happens', 'Sustainable finance is a way into banking', 'The program has four parts', 'Common questions', 'Contact details will be posted here', 'Dates will be posted here', 'does not imply sponsorship or endorsement', 'does not speak for it', 'For employers and speakers', 'Executive board', 'not an official unit', 'Applications are closed', 'Dates for the next cycle have not been announced'];
 const CLUB_SRC = readFileSync('src/data/club.ts', 'utf8');
+// The name the club used for a few days in December 2026 (club.briefName). While it is filled in, the footer line
+// ends with a sentence about it and a short page explains it. Emptying briefName.name removes both.
+const BRIEF = (() => { const m = /briefName:\s*\{\s*name:\s*'([^']*)',\s*shortName:\s*'([^']*)',\s*when:\s*'([^']*)',\s*path:\s*'([^']*)'/.exec(CLUB_SRC); return m ? { name: m[1], shortName: m[2], when: m[3], path: m[4] } : null; })();
+const HISTORY = 'Founded in 2019 as the Michigan Impact Investing Symposium. Renamed Michigan Sustainable Investments in 2024 and Michigan Banking Initiative in 2026.'
+  + (BRIEF && BRIEF.name ? ` Briefly known as ${BRIEF.name} (${BRIEF.shortName}) in ${BRIEF.when}.` : '');
 const APPLY_OFFERED = /state:\s*'(open|scheduled)'/.test(CLUB_SRC.slice(CLUB_SRC.indexOf('application:')));
 const DUES = (/dues:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
 const INTEREST_SRC = CLUB_SRC.slice(CLUB_SRC.indexOf('interestForm:'));
@@ -159,7 +163,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(!/not just[^.]*\bbut\b/i.test(text), w, 'banned "not just X but Y"');
     ok(!/!/.test(text), w, 'exclamation mark');
     ok(!MEMBER_COUNT.test(text + ' ' + desc), w, 'page states a member count');
-    if (rel !== '/404.html' && rel !== '/404/') ok(!/^RBI\b/.test(title), w, 'title starts with bare RBI');
+    if (rel !== '/404.html' && rel !== '/404/') ok(!/^MBI\b/.test(title), w, 'title starts with bare MBI');
     // sample data / banner
     const banner = html.includes('Preview data: not real members');
     ok(banner === sample, w, sample ? 'preview banner missing' : 'preview banner present in production build');
@@ -201,7 +205,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   // Home page: one screen, no header or footer, its own navigation.
   const homeText = visibleText(home);
   const homeH1s = [...home.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => visibleText(m[0]));
-  ok(homeH1s.length === 1 && homeH1s[0].includes('Ross Banking Initiative'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
+  ok(homeH1s.length === 1 && homeH1s[0].includes('Michigan Banking Initiative'), name, `home needs exactly one h1 with the club name (got ${homeH1s.join(' / ')})`);
   // Search Console ownership tag: in the home page's head, and on no other page.
   const gsv = (/googleSiteVerification:\s*'([^']*)'/.exec(CLUB_SRC) || [])[1] || '';
   ok(!gsv || home.includes(`<meta name="google-site-verification" content="${gsv}">`), name, 'home needs the Search Console ownership tag from club.ts');
@@ -218,7 +222,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(landingLinks.map((l) => l.label).join('|') === TABS.join('|'), name, `landing nav must list ${TABS.join(', ')} in order (got ${landingLinks.map((l) => l.label).join(', ')})`);
   ok(landingLinks.every((l, i) => l.href === base + TAB_PATHS[i]), name, 'landing nav links point at the wrong pages');
   ok(!/class="hl"|class="[^"]*\bhl\b/.test(home), name, 'the name on the home page must be plain text (no .hl span)');
-  ok(/<title>Ross Banking Initiative \| University of Michigan<\/title>/.test(home), name, 'home title');
+  ok(/<title>Michigan Banking Initiative \| University of Michigan<\/title>/.test(home), name, 'home title');
   // The home page has no small print. Member Sign-In is the last tab and appears once. It is never a button.
   ok(count(home, 'Member Sign-In') === 1 && count(home, 'Member sign-in') === 0, name, 'Member Sign-In must appear once on the home page, as the last tab');
   // Buttons: Apply only while a cycle is open or dated; Contact us only when the form is ready; with neither, no button row.
@@ -246,13 +250,13 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   ok(linksToContact === contact, name, contact ? 'nothing links to /contact/' : 'a page links to /contact/ although the form is not ready');
   if (contact) {
     const c = htmlOf.get(join(dir, 'contact/index.html'));
-    ok(/<h1[^>]*>Contact<\/h1>/.test(c) && visibleText(c).includes('Send the RBI board a message.'), name, 'contact page heading or lead');
-    ok(/<title>Contact \| Ross Banking Initiative<\/title>/.test(c), name, 'contact page title');
+    ok(/<h1[^>]*>Contact<\/h1>/.test(c) && visibleText(c).includes('Send the MBI board a message.'), name, 'contact page heading or lead');
+    ok(/<title>Contact \| Michigan Banking Initiative<\/title>/.test(c), name, 'contact page title');
     ok(/<noscript>/.test(c) && /needs JavaScript/.test(c), name, 'contact page needs a noscript notice');
     ok(/name="trap"/.test(c) && /tabindex="-1"/.test(c) && /Leave this field empty/.test(c), name, 'contact page trap field');
     ok(/class="trap" aria-hidden="true"/.test(c), name, 'the trap field wrapper must be aria-hidden');
     ok(/<option value="" selected>/.test(c) && ['recruiting', 'speaking', 'joining', 'other'].every((v) => c.includes(`<option value="${v}">`)), name, 'contact topics');
-    ok(c.includes('>Your message goes to the RBI board.</p>'), name, 'contact page note under the Send button');
+    ok(c.includes('>Your message goes to the MBI board.</p>'), name, 'contact page note under the Send button');
   }
   const wwaHtml = htmlOf.get(join(dir, 'who-we-are/index.html'));
   const wwa = visibleText(wwaHtml);
@@ -273,8 +277,8 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const careers = /<h2>Careers members prepare for<\/h2>[\s\S]*?<\/section>/.exec(plHtml);
   ok(!!careers && /<p>/.test(careers[0]) && !/<li[\s>]/.test(careers[0]) && !/id="careers"/.test(plHtml), name, 'placements careers section must be one paragraph with no list and no #careers anchor');
   ok(!/noindex/.test((/<meta name="robots" content="([^"]*)"/.exec(plHtml) || [])[1] || ''), name, 'placements must be indexable even when empty');
-  ok(plText.includes('RBI alumni have gone on to work at these firms.'), name, 'placements intro line');
-  ok(!/Internship and full-time offers accepted by RBI members|RBI publishes placements as members report them|sign in to add yours/i.test(plText), name, 'old placements lead, empty state or sign-in link is back');
+  ok(plText.includes('MBI alumni have gone on to work at these firms.'), name, 'placements intro line');
+  ok(!/Internship and full-time offers accepted by MBI members|MBI publishes placements as members report them|sign in to add yours/i.test(plText), name, 'old placements lead, empty state or sign-in link is back');
   const groupHeads = [...plHtml.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
   ok(groupHeads.slice(0, 4).join('|') === 'Investment banks|Private equity and credit|Asset management|Consulting', name, `placements groups (got ${groupHeads.join(', ')})`);
   ok(groupHeads.slice(0, FIRM_GROUPS.length).join('|') === FIRM_GROUPS.map((g) => g.title).join('|'), name, 'placements groups must match src/data/firms.ts');
@@ -299,7 +303,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   const ldHtml = htmlOf.get(join(dir, 'leadership/index.html'));
   const levels = [...ldHtml.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
   ok(levels.every((v, i) => i === 0 ? v === 1 : v <= levels[i - 1] + 1), name, `leadership heading levels skip (${levels.join(',')})`);
-  ok(!/Executive board<|RBI is run by its executive board/.test(ldHtml), name, 'old Leadership heading or lead sentence is back');
+  ok(!/Executive board<|MBI is run by its executive board/.test(ldHtml), name, 'old Leadership heading or lead sentence is back');
   if (hasData) ok(levels.includes(2), name, 'leadership cards need h2 headings');
   // Leadership: one card per person, each with its own title under the name. No shared role labels.
   const boardCards = [...ldHtml.matchAll(/<article class="person"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
@@ -313,7 +317,7 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
     ok(titled.filter((c) => c.includes('>Co-Vice President of Finance<')).length === 2, name, 'both co-holders must show the shared title on their own card');
   }
   const recr = visibleText(htmlOf.get(join(dir, 'recruitment/index.html')));
-  ok(!/How do members get listed|Is RBI part of the University/.test(recr), name, 'the recruitment question list must be gone');
+  ok(!/How do members get listed|Is MBI part of the University/.test(recr), name, 'the recruitment question list must be gone');
   const recrHtml = htmlOf.get(join(dir, 'recruitment/index.html'));
   ok(recr.includes('General membership is open. Analyst positions are by application.'), name, 'recruitment lead wording');
   ok(/<h2>Positions<\/h2>/.test(recrHtml) && /<h3>General member<\/h3>/.test(recrHtml) && /<h3>Analyst<\/h3>/.test(recrHtml), name, 'recruitment needs its Positions section with both positions');
@@ -342,13 +346,39 @@ function checkVariant(name, dir, { base = '/', sample = false, data = false, con
   if (GIT_DATE) ok(/<lastmod>\d{4}-\d\d-\d\dT/.test(sm) && (sm.match(/<lastmod>/g) || []).length === (sm.match(/<url>/g) || []).length, name, 'every sitemap entry needs a lastmod');
   // Structured data on the home page.
   const org = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'Organization');
-  ok(!!org && [].concat(org.alternateName).includes('RBI') && [].concat(org.alternateName).includes('Michigan Impact Investing Symposium'), name, 'Organization alternateName needs RBI and the former name');
+  ok(!!org && [].concat(org.alternateName).includes('MBI') && [].concat(org.alternateName).includes('Michigan Impact Investing Symposium'), name, 'Organization alternateName needs MBI and the former name');
+  // The name used briefly in December 2026: one short page, the last sentence of the footer line, and the machine-readable
+  // facts. It is not in the menu, not on the home page, and in no other page's title or wording.
+  ok(!!BRIEF, name, 'club.ts needs a briefName entry (name may be empty)');
+  if (BRIEF && BRIEF.name) {
+    const bFile = join(dir, BRIEF.path, 'index.html');
+    ok(existsSync(bFile), name, `/${BRIEF.path} must exist while briefName is filled in`);
+    const b = htmlOf.get(bFile) || '';
+    ok(b.includes(`<title>${BRIEF.name} (${BRIEF.shortName}) is now Michigan Banking Initiative</title>`), name, 'the old-name page needs its title');
+    ok(new RegExp(`<h1[^>]*>${BRIEF.name}</h1>`).test(b) && visibleText(b).includes(`${BRIEF.name} (${BRIEF.shortName}) is now Michigan Banking Initiative (MBI).`), name, 'the old-name page needs its heading and lead');
+    ok(!/noindex/.test(b) && sm.includes(`/${BRIEF.path}<`), name, 'the old-name page must be listed for search engines (indexable and in the sitemap)');
+    ok([].concat(org?.alternateName).includes(BRIEF.name) && [].concat(org?.alternateName).includes(BRIEF.shortName), name, 'Organization alternateName needs the briefly used name');
+    const llmsTxt = readFileSync(join(dir, 'llms.txt'), 'utf8');
+    ok(llmsTxt.includes(`${BRIEF.name} and Michigan Banking Initiative are the same club.`) && llmsTxt.includes(`${base}${BRIEF.path})`), name, 'llms.txt must say the two names are one club and link the page');
+    ok(!homeText.includes(BRIEF.name) && !new RegExp(`\\b${BRIEF.shortName}\\b`).test(homeText), name, 'the home page must not show the briefly used name');
+    for (const [p, html] of htmlOf) {
+      if (p === bFile) continue;
+      const w = `${name}:${pathOfFile(p)}`;
+      const t = decode((/<title>([\s\S]*?)<\/title>/.exec(html) || [])[1] || '');
+      const d = decode((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '');
+      const rest = visibleText(html).split(HISTORY).join(' ');
+      ok(!(t + ' ' + d + ' ' + rest).includes(BRIEF.name) && !new RegExp(`\\b${BRIEF.shortName}\\b`).test(t + ' ' + d + ' ' + rest), w, 'the briefly used name belongs only in the footer line and on its own page');
+      ok(!new RegExp(`href="[^"]*/${BRIEF.path}"`).test(html), w, 'the old-name page is not linked from the menu or the pages');
+    }
+  } else if (BRIEF) {
+    ok(![...htmlOf.keys()].some((p) => /ross-banking-initiative/.test(p)), name, 'the old-name page must not exist once briefName is empty');
+  }
   ok(org?.address?.addressLocality === 'Ann Arbor' && org?.address?.addressRegion === 'MI', name, 'Organization needs the Ann Arbor address');
   ok(!!org?.description, name, 'Organization needs a description');
   ok(!!org?.contactPoint === contact && (!contact || org.contactPoint.url.endsWith(`${base}contact/`)), name, contact ? 'Organization needs a contactPoint with the contact page' : 'Organization must not have a contactPoint without the contact form');
   ok(existsSync(join(dir, 'robots.txt')) && /Sitemap:/.test(readFileSync(join(dir, 'robots.txt'), 'utf8')), name, 'robots.txt with sitemap');
   const llms = readFileSync(join(dir, 'llms.txt'), 'utf8');
-  ok(llms.includes('Ross Banking Initiative') && !MEMBER_COUNT.test(llms), name, 'llms.txt content');
+  ok(llms.includes('Michigan Banking Initiative') && !MEMBER_COUNT.test(llms), name, 'llms.txt content');
   ok(llms.includes('is an official student club of the Ross School of Business') && !llms.includes('not an official unit'), name, 'llms.txt must say the club is an official Ross club');
   ok(!/resume-guide/i.test(llms), name, 'llms.txt mentions the removed guide');
   ok(/renamed/i.test(llms) && llms.includes('2024'), name, 'llms.txt must state the rename year');
@@ -553,7 +583,7 @@ async function contactMock(dir, mockOrigin, key, { full = true } = {}) {
       else ok(!('authorization' in r.headers), 'contact', 'a publishable-style key must not be sent as a bearer token');
       if (full) {
         ok(await page.locator('#contact-form').isHidden(), 'contact', 'the form must be replaced by the confirmation');
-        ok((await page.locator('#contact-done').innerText()).includes('Your message has been sent to the RBI board.'), 'contact', 'confirmation text');
+        ok((await page.locator('#contact-done').innerText()).includes('Your message has been sent to the MBI board.'), 'contact', 'confirmation text');
         ok(await page.evaluate(() => document.activeElement?.id === 'contact-done') && (await page.getAttribute('#contact-done', 'role')) === 'status', 'contact', 'the confirmation must be a status region with focus');
         ok((await page.getAttribute('#contact-done a', 'href')) === '/', 'contact', 'confirmation needs a link back to the home page');
       }
@@ -607,7 +637,7 @@ async function contactMock(dir, mockOrigin, key, { full = true } = {}) {
       await page.waitForFunction((s) => !document.querySelector(s).hidden, sel);
       ok((await page.locator(sel).innerText()).trim() === text, `contact:${label}`, `wrong sentence: ${await page.locator(sel).innerText()}`);
       ok((await page.inputValue('#c-message')) === VALID.message && (await page.inputValue('#c-name')) === VALID.name && (await page.inputValue('#c-email')) === VALID.email && (await page.inputValue('#c-topic')) === 'speaking', `contact:${label}`, 'typed text must be kept');
-      ok(await page.locator('#contact-form').isVisible() && await page.locator('#contact-send').isEnabled() && (await page.locator('#contact-send').innerText()) === 'Send message', `contact:${label}`, 'the form must stay usable after a failure');
+      ok(await page.locator('#contact-form').isVisible() && await page.locator('#contact-send').isEnabled() && (await page.locator('#contact-send').textContent()).trim() === 'Send message', `contact:${label}`, 'the form must stay usable after a failure');
       ok(requests.length === 1, `contact:${label}`, 'one request expected');
       await ctx.close();
     }
@@ -662,16 +692,16 @@ async function contactDemo(dir) {
     await card.first().waitFor();
     ok((await card.count()) === 1, 'contact demo', 'the sent message must show on the Messages tab');
     const text = await card.first().innerText();
-    ok(text.includes(tricky) && text.includes('Second line of the message.') && text.includes('Sample Organization') && text.includes('Speaking at RBI') && text.includes('New'), 'contact demo', `card content: ${text}`);
+    ok(text.includes(tricky) && text.includes('Second line of the message.') && text.includes('Sample Organization') && text.includes('Speaking at MBI') && (await card.first().locator('.tag').textContent()).trim() === 'New', 'contact demo', `card content: ${text}`);
     ok(await page.evaluate(() => !window.__xss && !document.querySelector('#messages-list img')), 'contact demo', 'message text must never be treated as HTML');
     ok((await page.getAttribute('#messages-list a[href^="mailto:"]', 'href')) === 'mailto:sample.visitor@example.com', 'contact demo', 'the email must be a mailto link');
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.message-text')).whiteSpace === 'pre-wrap'), 'contact demo', 'line breaks in the message must be kept');
     await page.click('#messages-list button:text-is("Mark handled")');
     await page.waitForSelector('#messages-list .tag:not(.tag-new)');
-    ok((await card.first().innerText()).includes('Handled') && (await page.innerText('#tab-messages')) === 'Messages', 'contact demo', 'Mark handled must change the tag and the tab count');
+    ok((await card.first().locator('.tag').textContent()).includes('Handled') && (await page.textContent('#tab-messages')).trim() === 'Messages', 'contact demo', 'Mark handled must change the tag and the tab count');
     await page.click('#messages-list button:text-is("Reopen")');
     await page.waitForSelector('#messages-list .tag-new');
-    ok((await page.innerText('#tab-messages')) === 'Messages (1)', 'contact demo', 'Reopen must bring the count back');
+    ok((await page.textContent('#tab-messages')).trim() === 'Messages (1)', 'contact demo', 'Reopen must bring the count back');
     // A bad address never becomes a link.
     await page.evaluate(() => sessionStorage.setItem('msi-demo-contact-messages', JSON.stringify([{ id: 'x1', created_at: '2026-11-02T15:04:00Z', name: 'Bad Address', email: 'x" onmouseover="1', organization: '', topic: 'other', message: 'A message with a bad address.', handled_at: '2026-11-02T16:00:00Z', handled_by: 'sample.member.a@umich.edu' }])));
     await page.reload();

@@ -21,9 +21,9 @@ export const club = {
   // printed in the home page's <head>. Keep it: Bing checks it again from time to time. Empty leaves it out.
   bingSiteVerification: 'A7F61484745BE0FDFB0A17DF609932B4',
   // Full club name, as written in titles and the footer.
-  name: 'Ross Banking Initiative',
+  name: 'Michigan Banking Initiative',
   // Short form. Used only after the full name has appeared on a page.
-  shortName: 'RBI',
+  shortName: 'MBI',
   // One-line description shown in the footer-style summaries and llms.txt.
   descriptor: 'A student club at the Ross School of Business that prepares University of Michigan students for careers in banking and finance.',
   // The university's name. The club is an official student club of the Ross School of Business. The site uses no University logo.
@@ -39,6 +39,13 @@ export const club = {
   previousRenamedYear: 2024,
   // Year the club took its current name.
   renamedYear: 2026,
+  // TEMPORARY NOTE ABOUT AN OLDER NAME. For a few days in December 2026 the club went by "Ross Banking
+  // Initiative (RBI)", and some résumés and messages carry that name. While `name` here is filled in:
+  //   - the footer line on every inner page ends with one more sentence, "Briefly known as ... in {when}.",
+  //   - a page at /{path} says that it is the same club (it is in the sitemap and llms.txt, not in the menu),
+  //   - the facts that search engines and AI assistants read on the home page list it as another name.
+  // To remove every one of those later, set name to ''.
+  briefName: { name: 'Ross Banking Initiative', shortName: 'RBI', when: 'December 2026', path: 'ross-banking-initiative/' },
   // Dues, written as it should read on the page. Empty hides the dues row and the dues question.
   dues: '$25 per semester',
   // Public contact address of the VP of External. Empty hides it.
@@ -65,6 +72,13 @@ export const club = {
     url: 'https://docs.google.com/forms/d/e/1FAIpQLSek6ferUMpKD6CxnshIPgUfwVBHhd63cR8BsiRAo0vTflMSxw/viewform',
   },
 };
+
+// The name-history line at the foot of every inner page. The last sentence is there only while briefName is filled in.
+export function historyLine() {
+  const b = club.briefName;
+  return `Founded in ${club.founded} as the ${club.formerName}. Renamed ${club.previousName} in ${club.previousRenamedYear} and ${club.name} in ${club.renamedYear}.`
+    + (b.name ? ` Briefly known as ${b.name} (${b.shortName}) in ${b.when}.` : '');
+}
 
 // Apply is offered only while a cycle is open or has dates. Otherwise the button would lead nowhere.
 export const applyOffered = () => club.application.state === 'open' || club.application.state === 'scheduled';
